@@ -9,10 +9,10 @@
         "--socket=fallback-x11",
         "--device=dri",
         "--socket=wayland",
-		"--talk-name=ca.desrt.dconf",
+        "--talk-name=ca.desrt.dconf",
         "--talk-name=org.gnome.Shell.Extensions",
         "--talk-name=org.Cinnamon",
-		"--env=GIO_EXTRA_MODULES=/app/lib/gio/modules/",
+        "--env=GIO_EXTRA_MODULES=/app/lib/gio/modules/",
         "--filesystem=~/.config/autostart:create",
         "--filesystem=~/.config/gtk-3.0:create",
         "--filesystem=~/.config/gtk-4.0:create",
@@ -22,7 +22,7 @@
         "--filesystem=~/.librewolf",
         "--filesystem=~/.waterfox",
         "--filesystem=~/.var/app/org.mozilla.firefox/.mozilla/firefox",
-    	"--filesystem=~/.var/app/org.mozilla.firefox/config/mozilla/firefox",
+        "--filesystem=~/.var/app/org.mozilla.firefox/config/mozilla/firefox",
         "--filesystem=~/.var/app/io.gitlab.librewolf-community/.librewolf",
         "--filesystem=~/.var/app/net.waterfox.waterfox/.waterfox",
         "--filesystem=~/snap/firefox/common/.mozilla/firefox",
@@ -38,31 +38,31 @@
         "/share/vala"
     ],
     "modules": [
-    	{
-	    "name": "dconf",
-	    "buildsystem": "meson",
-	    "config-opts": [
-		"-Dbash_completion=false",
-		"-Dman=false"
-	    ],
-	    "cleanup": [
-		"/include",
-		"/lib/pkgconfig",
-		"/libexec",
-		"/share/dbus-1"
-	    ],
-	    "sources": [
-		{
-		    "type": "archive",
-		    "url": "https://download.gnome.org/sources/dconf/51/dconf-51.0.tar.xz",
-		    "sha256": "e65c1b7867f836faad9f9ee04acf5c5a6cae2bbc784833fe093207e0cb590248"
-		},
-		{
-		    "type": "patch",
-		    "path": "dconf-override.patch"
-		}
-	    ]
-	},
+        {
+            "name": "dconf",
+            "buildsystem": "meson",
+            "config-opts": [
+                "-Dbash_completion=false",
+                "-Dman=false"
+            ],
+            "cleanup": [
+                "/include",
+                "/lib/pkgconfig",
+                "/libexec",
+                "/share/dbus-1"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://download.gnome.org/sources/dconf/51/dconf-51.0.tar.xz",
+                    "sha256": "e65c1b7867f836faad9f9ee04acf5c5a6cae2bbc784833fe093207e0cb590248"
+                },
+                {
+                    "type": "patch",
+                    "path": "dconf-override.patch"
+                }
+            ]
+        },
         "python3-modules.json",
         {
             "name": "libportal",
@@ -72,7 +72,7 @@
                     "type": "git",
                     "url": "https://github.com/flatpak/libportal.git",
                     "tag": "0.11.0",
-                    "commit": "e2e2b9545ed9464b00d5a5fd77d49d687ae4edbc",
+                    "commit": "fc4d62cfe131e8494c82f597f92b2234d584c367",
                     "x-checker-data": {
                         "type": "git",
                         "tag-pattern": "^([\\d.]+)$"
@@ -89,9 +89,9 @@
             ],
             "sources": [
                 {
-                    "type" : "git",
-                    "url" : "https://github.com/SwordPuffin/Rewaita.git",
-                    "tag" : "v1.1.8c"
+                    "type": "git",
+                    "url": "https://github.com/SwordPuffin/Rewaita.git",
+                    "tag": "v1.1.8c"
                 }
             ]
         }
