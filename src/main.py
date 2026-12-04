@@ -75,6 +75,7 @@ class RewaitaApplication(Adw.Application):
             win.window_control = all_prefs["window-controls"]
             win.modify_gtk3_theme = all_prefs["modify-gtk3-theme"]
             win.modify_gnome_shell = all_prefs["modify-gnome-shell"]
+            win.modify_cinnamon_shell = all_prefs["modify-cinnamon-shell"]
             win.run_in_background = all_prefs["run-in-background"]
             win.transparency = all_prefs["transparency"]
             win.borders = all_prefs["window"]

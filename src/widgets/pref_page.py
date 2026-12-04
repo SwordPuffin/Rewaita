@@ -36,46 +36,34 @@ class PrefPage(Gtk.Box):
         toggle_group = Adw.PreferencesGroup()
         prefs_page.add(toggle_group)
 
-        for title in [
-            ("Generate GTK-3.0 Theme", "Highly recommended for all users"),
-            ("Generate GNOME Shell Theme", "For GNOME users"),
-            ("Generate Cinnamon Theme", "For Cinnamon users"),
-            ("Generate Firefox CSS Theme", "May conflict with existing theme"),
-            ("Run in background", "For users who swap between light/dark mode")
+        for row_values in [
+            ("Generate GTK-3.0 Theme", "Highly recommended for all users", "modify_gtk3_theme"),
+            ("Generate GNOME Shell Theme", "For GNOME users", "modify_gnome_shell"),
+            ("Generate Cinnamon Theme", "For Cinnamon users", "modify_cinnamon_shell"),
+            ("Generate Firefox CSS Theme", "May conflict with existing theme", "firefox_theme"),
+            ("Run in background", "For users who swap between light/dark mode", "run_in_background")
         ]:
-            if(title[0] == "Generate GTK-3.0 Theme"):
-                state = win.modify_gtk3_theme
-                def state_function(value): win.modify_gtk3_theme = value
-            elif(title[0] == "Generate GNOME Shell Theme"):
-                state = win.modify_gnome_shell
-                def state_function(value): win.modify_gnome_shell = value
-            elif(title[0] == "Generate Cinnamon Theme"):
-                state = win.modify_gnome_shell
-                def state_function(value): win.modify_cinnamon_shell = value
-            elif(title[0] == "Generate Firefox CSS Theme"):
-                state = win.firefox_theme
-                def state_function(value): win.firefox_theme = value
-            else:
-                state = win.run_in_background
-                def state_function(value): win.run_in_background = value
-            row = Adw.SwitchRow(title=_(title[0]), subtitle=_(title[1]), active=state)
-            row.connect("notify::active", self.on_pref_toggle_switched, title[0], win, state_function)
+            state = getattr(win, row_values[2])
+            row = Adw.SwitchRow(title=_(row_values[0]), subtitle=_(row_values[1]), active=state)
+            row.connect("notify::active", self.on_pref_toggle_switched, row_values[2], win)
             toggle_group.add(row)
 
         self.append(prefs_page)
 
-    def on_pref_toggle_switched(self, switch, _pspec, title, win, state_function):
+    def on_pref_toggle_switched(self, switch, _pspec, key, win):
         state = switch.get_active()
-        state_function(state)
+        setattr(win, key, state)
         win.save_prefs()
-        if(title == "Generate GTK-3.0 Theme"):
+        if(key == "modify_gtk3_theme"):
             if(not state):
                 clear_gtk_theme("gtk-3.0")
             else:
                 win.on_theme_selected()
-        elif(title == "Generate GNOME Shell Theme"):
-            clear_shell_shell(state, win)
-        elif(title == "Run in background"):
+        elif(key == "modify_gnome_shell"):
+            if(not state):
+                clear_shell_theme("gnome-shell")
+            win.on_theme_selected()
+        elif(key == "run_in_background"):
             change_autostart(state)
         else:
             win.on_theme_selected()

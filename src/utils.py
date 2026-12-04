@@ -94,6 +94,24 @@ class Preferences:
             self.make_file()
             return dict(self.DEFAULTS)
 
+def reset_gnome_shell(proxy):
+    proxy.call_sync("DisableExtension",
+        GLib.Variant("(s)", ("user-theme@gnome-shell-extensions.gcampax.github.com",)),
+        Gio.DBusCallFlags.NONE, -1, None)
+
+    proxy.call_sync("EnableExtension",
+        GLib.Variant("(s)", ("user-theme@gnome-shell-extensions.gcampax.github.com",)),
+        Gio.DBusCallFlags.NONE, -1, None)
+
+def reset_cinnamon(proxy):
+    proxy.call_sync(
+        "RestartCinnamon",
+        GLib.Variant("(b)", (True,)),
+        Gio.DBusCallFlags.NONE,
+        -1,
+        None
+    )
+
 def create_companion_file(main_file, companion_content):
     directory = os.path.dirname(main_file) or "."
     base, ext = os.path.splitext(main_file)
@@ -178,7 +196,7 @@ def hot_reload():
     Gio.Settings.sync()
 
 
-def parse_gtk_theme(colors, window_control, reset_gnome, reset_cinnamon):
+def parse_gtk_theme(colors, window_control, proxy):
     gnome_theme_file = os.path.join(dir, "gnome-shell-template.css")
     cinnamon_theme_file = os.path.join(dir, "cinnamon-template.css")
     gnome_shell_css = open(gnome_theme_file).read()
@@ -275,7 +293,7 @@ def parse_gtk_theme(colors, window_control, reset_gnome, reset_cinnamon):
         with open(g_file, "w") as f:
             f.write(gnome_shell_css)
 
-        reset_gnome()
+        reset_gnome_shell(proxy)
 
     if(all_prefs["modify-cinnamon-shell"] and "Cinnamon" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
         cinnamon_theme_dir = os.path.join(GLib.getenv("HOME"), ".local", "share", "themes", "rewaita", "cinnamon")
@@ -302,7 +320,8 @@ def parse_gtk_theme(colors, window_control, reset_gnome, reset_cinnamon):
         with open(c_file, "w") as f:
             f.write(cinnamon_css)
 
-        reset_cinnamon()
+        reset_cinnamon_shell(proxy)
+    reset_gnome_shell(proxy)
 
 def clear_gtk_theme(folder):
     file_path = os.path.join(GLib.getenv("HOME"), ".config", folder, "gtk.css")
@@ -314,7 +333,7 @@ def clear_shell_theme(folder):
     if(os.path.exists(folder_path)):
         shutil.rmtree(folder_path)
 
-def set_to_default(reset_gnome, reset_cinnamon):
+def set_to_default(proxy):
     clear_gtk_theme("gtk-3.0")
     clear_gtk_theme("gtk-4.0")
     clear_shell_theme("gnome-shell")
@@ -324,10 +343,10 @@ def set_to_default(reset_gnome, reset_cinnamon):
     firefox_theme_plugin.reset()
 
     if("GNOME" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
-        reset_gnome()
+        reset_gnome_shell(proxy)
 
     if("Cinnamon" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
-        reset_cinnamon()
+        reset_cinnamon_shell(proxy)
 
 def open_toast(window, message):
     window.toast_overlay.dismiss_all()

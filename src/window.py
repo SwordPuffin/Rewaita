@@ -55,24 +55,6 @@ if("Cinnamon" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
         'org.Cinnamon'
     )
 
-def reset_gnome_shell():
-    proxy.call_sync("DisableExtension",
-        GLib.Variant("(s)", ("user-theme@gnome-shell-extensions.gcampax.github.com",)),
-        Gio.DBusCallFlags.NONE, -1, None)
-
-    proxy.call_sync("EnableExtension",
-        GLib.Variant("(s)", ("user-theme@gnome-shell-extensions.gcampax.github.com",)),
-        Gio.DBusCallFlags.NONE, -1, None)
-
-def reset_cinnamon():
-    proxy.call_sync(
-        "RestartCinnamon",
-        GLib.Variant("(b)", (True,)),
-        Gio.DBusCallFlags.NONE,
-        -1,
-        None
-    )
-
 gnome_shell_dir = os.path.join(GLib.getenv("HOME"), ".local", "share", "themes")
 
 @Gtk.Template(resource_path='/io/github/swordpuffin/rewaita/window.ui')
@@ -166,7 +148,7 @@ class RewaitaWindow(Adw.ApplicationWindow):
             extra_css_string += item
         extras = self.window_control_css + extra_css_string
         if(theme_name == "default"):
-            set_to_default(reset_gnome_shell, reset_cinnamon)
+            set_to_default(proxy)
             open_toast(self, _("Theme has been reset to default"))
             return
 
@@ -219,8 +201,7 @@ class RewaitaWindow(Adw.ApplicationWindow):
         parse_gtk_theme(
             colors,
             self.window_control,
-            reset_gnome_shell,
-            reset_cinnamon
+            proxy
         )
 
         hot_reload()
@@ -275,7 +256,7 @@ class RewaitaWindow(Adw.ApplicationWindow):
             "window-controls": self.window_control,
             "modify-gtk3-theme": self.modify_gtk3_theme,
             "modify-gnome-shell": self.modify_gnome_shell,
-            "modify-cinnamon-shell": self.modify_gnome_shell,
+            "modify-cinnamon-shell": self.modify_cinnamon_shell,
             "run-in-background": self.run_in_background,
             "transparency": self.transparency,
             "window": self.borders,
