@@ -321,7 +321,6 @@ def parse_gtk_theme(colors, window_control, proxy):
             f.write(cinnamon_css)
 
         reset_cinnamon_shell(proxy)
-    reset_gnome_shell(proxy)
 
 def clear_gtk_theme(folder):
     file_path = os.path.join(GLib.getenv("HOME"), ".config", folder, "gtk.css")
