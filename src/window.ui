@@ -9,7 +9,7 @@
       <child type="content">
         <object class="AdwToolbarView">
           <child type="top">
-            <object class="AdwHeaderBar">
+            <object class="AdwHeaderBar" id="headerbar">
               <property name="show-title">false</property>
               <child type="end">
                 <object class="GtkBox" id="endbox">
@@ -18,13 +18,6 @@
                       <property name="icon-name">adw-entry-edit-symbolic</property>
                       <property name="tooltip-text" translatable="yes">Edit Themes</property>
                       <property name="action-name">win.edit</property>
-                    </object>
-                  </child>
-                  <child>
-                    <object class="GtkButton" id="delete_button">
-                      <property name="icon-name">user-trash-symbolic</property>
-                      <property name="tooltip-text" translatable="yes">Delete Themes</property>
-                      <property name="action-name">win.trash</property>
                     </object>
                   </child>
                   <child>

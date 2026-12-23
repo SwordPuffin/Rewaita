@@ -17,7 +17,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-import gi, os, re
+import gi, os, shutil, re
 from gi.repository import Gtk, Adw, Gdk, Gio, GLib, Pango
 from fortune import fortune
 from .wallpaper_dialog import WallpaperDialog
@@ -53,7 +53,7 @@ def load_colors_from_css(file_path):
                 if(color.startswith('var')):
                     continue
                 colors[name] = color.strip()
-    return colors
+        return colors
 
 SWATCH_KEYS = ["red-1", "orange-1", "yellow-1", "green-1", "blue-1", "dark-1", "light-1"]
 
@@ -145,7 +145,7 @@ def create_color_thumbnail_button(colors, name, example_text):
     button.set_selected = set_selected
     return button
 
-def symlink_all_in_dir(src, out):
+def copy_all_in_dir(src, out):
     os.makedirs(out, exist_ok=True)
 
     for name in os.listdir(src):
@@ -158,38 +158,61 @@ def symlink_all_in_dir(src, out):
             if(os.path.islink(out_path)):
                 os.remove(out_path)
 
-            os.symlink(src_path, out_path)
+            shutil.copy2(src_path, out_path)
 
 def open_wallpaper_dialog(button, window, run_function):
     wallpaper_dialog = WallpaperDialog(window, run_function)
     wallpaper_dialog.present(window)
 
+def open_install_page(button, switcher):
+    switcher.get_stack().set_visible_child_name("install")
+
 class ThemePage(Gtk.Box):
     def __init__(self, parent):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.example_text = self.get_example_text()
 
-        top_box = Gtk.Box(hexpand=True, halign=Gtk.Align.CENTER, margin_top=12, spacing=8)
-        help_button = Gtk.Button(label=_("Wiki"), valign=Gtk.Align.CENTER, vexpand=True, css_classes=["pill", "suggested-action"])
-        help_button.connect("clicked", lambda d: Gio.AppInfo.launch_default_for_uri("https://github.com/SwordPuffin/Rewaita/wiki", None))
-        top_box.append(help_button)
+        def make_action_row(title, subtitle, icon, suffix_icon="go-next-symbolic"):
+            row = Adw.ActionRow(title=title, subtitle=subtitle, activatable=True)
+            row.add_prefix(Gtk.Image.new_from_icon_name(icon))
+            row.add_suffix(Gtk.Image.new_from_icon_name(suffix_icon))
+            return row
 
-        image_button = Gtk.Button(label=_("Tint Wallpaper"), valign=Gtk.Align.CENTER, vexpand=True, css_classes=["pill", "suggested-action"])
-        image_button.connect("clicked", open_wallpaper_dialog, parent, "make_new_image")
-        top_box.append(image_button)
+        group = Adw.PreferencesGroup()
+        installer_row = make_action_row(_("Get New Themes"), _("Browse and install community themes"),"folder-download-symbolic")
+        installer_row.connect("activated", open_install_page, parent.switcher)
+        theme_row = make_action_row(_("Generate Theme From Image"), _("Create a theme from a picture's colors"), "folder-pictures-symbolic")
+        theme_row.connect("activated", open_wallpaper_dialog, parent, "make_new_theme")
+        tint_row = make_action_row(_("Palette Swap Wallpaper"), _("Recolor a wallpaper to match your theme"), "insert-image-symbolic")
+        tint_row.connect("activated", open_wallpaper_dialog, parent, "make_new_image")
+        wiki_row = make_action_row(_("Wiki"), _("Guides and documentation"), "network-server-symbolic", suffix_icon="adw-external-link-symbolic")
+        wiki_row.connect("activated", lambda r: Gio.AppInfo.launch_default_for_uri("https://github.com/SwordPuffin/Rewaita/wiki", None))
 
-        image_button = Gtk.Button(label=_("Generate Theme From Image"), halign=Gtk.Align.CENTER, css_classes=["pill", "suggested-action"])
-        image_button.connect("clicked", open_wallpaper_dialog, parent, "make_new_theme")
+        group.add(installer_row)
+        group.add(theme_row)
+        group.add(tint_row)
+        group.add(wiki_row)
 
-        self.append(top_box)
-        self.append(image_button)
+        clamp = Adw.Clamp(maximum_size=500, margin_top=12, margin_bottom=12, margin_start=12, margin_end=12)
+        clamp.set_child(group)
+        self.append(clamp)
 
         snippet = self.get_example_text()
         for theme_type in ["light", "dark"]:
             self.append(Adw.Clamp(maximum_size=600, child=Gtk.Separator(margin_start=20, margin_end=20, margin_top=25)))
 
             default_theme_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), theme_type)
-            symlink_all_in_dir(default_theme_path, os.path.join(GLib.get_user_data_dir(), theme_type))
-            themes = os.listdir(os.path.join(parent.data_dir, theme_type))
+            style_path = os.path.join(GLib.get_user_data_dir(), "themes", theme_type)
+            if(not os.path.exists(style_path)):
+                copy_all_in_dir(default_theme_path, style_path)
+
+            # For the migration between v1.1.8c and v1.1.9
+            old_style_path = os.path.join(GLib.get_user_data_dir(), theme_type)
+            if(os.path.exists(old_style_path)):
+                copy_all_in_dir(old_style_path, style_path)
+                shutil.rmtree(old_style_path)
+
+            parent.themes[theme_type] = os.listdir(style_path)
 
             reset_button = Gtk.Button(icon_name="reload-symbolic", tooltip_text=_("Reset to default"))
             reset_button.add_css_class("circular")
@@ -231,8 +254,8 @@ class ThemePage(Gtk.Box):
                 parent.dark_revealer = revealer
 
             flowbox.snippet = snippet
-            for theme in sorted(themes):
-                file_path = os.path.join(parent.data_dir, theme_type, theme)
+            for theme in sorted(parent.themes[theme_type]):
+                file_path = os.path.join(parent.data_dir, "themes", theme_type, theme)
 
                 if(not os.path.exists(file_path)):
                     continue
@@ -248,8 +271,8 @@ class ThemePage(Gtk.Box):
                 else:
                     btn.default = False
 
-                #Attributes
-                btn.path = os.path.join(parent.data_dir, theme_type, theme)
+                # Attributes
+                btn.path = file_path
                 btn.func = parent.on_theme_button_clicked
                 btn.theme = theme
                 btn.theme_type = theme_type
@@ -263,5 +286,5 @@ class ThemePage(Gtk.Box):
     def get_example_text(self):
         while(True):
             example = fortune()
-            if(len(example) < 70 and not "<" in example and ">" not in example):
+            if(len(example) < 70):
                 return example

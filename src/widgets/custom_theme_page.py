@@ -26,7 +26,7 @@ from .utils import add_new_theme_button, open_toast, rgb_to_hex
 from .css_templates import gnome_colors, titles
 
 class ColorRow(Adw.ActionRow):
-    def __init__(self, title: str, variable: str, default_color: str, registry: dict):
+    def __init__(self, title, variable, default_color, registry):
         super().__init__(selectable=False)
         self.set_title(title)
         self.set_subtitle(variable)
@@ -185,8 +185,7 @@ class CustomPage(Gtk.Box):
         extra_css = self.buffer.get_text(self.buffer.get_start_iter(), self.buffer.get_end_iter(), True)
         src_file_text += "\n" + EXTRA_CSS_MARKER + "\n" + extra_css
 
-        os.makedirs(os.path.join(parent.data_dir, theme_type), exist_ok=True)
-        theme_file = os.path.join(parent.data_dir, theme_type, new_name + ".css")
+        theme_file = os.path.join(parent.data_dir, "themes", theme_type, new_name + ".css")
         shutil.copyfile(src_file, theme_file)
         with open(theme_file, "w") as file:
             file.write(src_file_text)

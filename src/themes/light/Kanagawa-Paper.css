@@ -1,0 +1,104 @@
+:root {
+  /* Base */
+  --window-bg-color: #e1e1de;
+  --window-fg-color: #73787d;
+
+  /* View styling */
+  --view-bg-color: #d1cfc5;
+  --view-fg-color: #73787d;
+
+  /* Header bar */
+  --headerbar-bg-color: #cbc8bc;
+  --headerbar-backdrop-color: #cbc8bc;
+  --headerbar-fg-color: #73787d;
+
+  /* Popovers & dialogs */
+  --popover-bg-color: #e1e1de;
+  --popover-fg-color: #73787d;
+
+  --dialog-bg-color: var(--popover-bg-color);
+  --dialog-fg-color: var(--popover-fg-color);
+
+  /* Cards & sidebars */
+  --card-bg-color: #d1cfc5;
+  --card-fg-color: #73787d;
+
+  --sidebar-bg-color: #d1cfc5;
+  --sidebar-fg-color: #73787d;
+  --sidebar-backdrop-color: var(--sidebar-bg-color);
+  --sidebar-border-color: #cbc8bc;
+
+  --secondary-sidebar-bg-color: var(--sidebar-bg-color);
+  --secondary-sidebar-fg-color: var(--sidebar-fg-color);
+  --secondary-sidebar-backdrop-color: var(--sidebar-backdrop-color);
+  --secondary-sidebar-border-color: var(--sidebar-border-color);
+
+  /* Kanagawa accent colors */
+  --blue-1: #7e9cd8;
+  --blue-2: #6585cf;
+  --blue-3: #7fb4ca;
+  --blue-4: #9cabca;
+  --blue-5: #c0a36e;
+
+  --green-1: #6a9589;
+  --green-2: #7aa89f;
+  --green-3: #98bb6c;
+  --green-4: #c0a36e;
+  --green-5: #d27e99;
+
+  --yellow-1: #c0a36e;
+  --yellow-2: #dca561;
+  --yellow-3: #ff5d62;
+  --yellow-4: #957fb8;
+  --yellow-5: #7e9cd8;
+
+  --orange-1: #dca561;
+  --orange-2: #ff5d62;
+  --orange-3: #d27e99;
+  --orange-4: #98bb6c;
+  --orange-5: #6a9589;
+
+  --red-1: #ff5d62;
+  --red-2: #d27e99;
+  --red-3: #957fb8;
+  --red-4: #7aa89f;
+  --red-5: #98bb6c;
+
+  --purple-1: #d27e99;
+  --purple-2: #957fb8;
+  --purple-3: #ff5d62;
+  --purple-4: #dca561;
+  --purple-5: #98bb6c;
+
+  --brown-1: #7e9cd8;
+  --brown-2: #cbc8bc;
+  --brown-3: #d1cfc5;
+  --brown-4: #d1cfc5;
+  --brown-5: #ffffff;
+
+  --light-1: #73787d;
+  --light-2: #727169;
+  --light-3: #938aa9;
+  --light-4: #957fb8;
+  --light-5: #7e9cd8;
+
+  --dark-1: #cbc8bc;
+  --dark-2: #d1cfc5;
+  --dark-3: #d1cfc5;
+  --dark-4: #ffffff;
+  --dark-5: #fefcf8;
+
+  /* Active toggle state */
+  --active-toggle-fg-color: var(--window-bg-color);
+  --active-toggle-bg-color: var(--window-fg-color);
+}
+
+/* UI element styling */
+toast {
+  background-color: var(--window-bg-color);
+  color: var(--window-fg-color);
+}
+
+.inline {
+  background-color: rgba(0, 0, 0, 0);
+}

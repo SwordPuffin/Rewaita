@@ -1,0 +1,101 @@
+:root {
+  --window-bg-color: #1d2021;
+  --window-fg-color: #fbf1c7;
+
+  /* View styling */
+  --view-bg-color: #1d2021;
+  --view-fg-color: #fbf1c7;
+
+  /* Header bar */
+  --headerbar-bg-color: #1d2021;
+  --headerbar-backdrop-color: #1d2021;
+  --headerbar-fg-color: #fbf1c7;
+
+  /* Popovers and dialogs */
+  --popover-bg-color: #282828;
+  --popover-fg-color: #fbf1c7;
+
+  --dialog-bg-color: var(--popover-bg-color);
+  --dialog-fg-color: var(--popover-fg-color);
+
+  /* Cards and sidebars */
+  --card-bg-color: #282828;
+  --card-fg-color: #fbf1c7;
+
+  --sidebar-bg-color: #1d2021;
+  --sidebar-fg-color: #fbf1c7;
+  --sidebar-backdrop-color: var(--sidebar-bg-color);
+  --sidebar-border-color: #504945;
+
+  --secondary-sidebar-bg-color: var(--sidebar-bg-color);
+  --secondary-sidebar-fg-color: var(--sidebar-fg-color);
+  --secondary-sidebar-backdrop-color: var(--sidebar-backdrop-color);
+  --secondary-sidebar-border-color: var(--sidebar-border-color);
+
+  /* Gruvbox accent colors */
+  --blue-1: #83a598;
+  --blue-2: #8ec07c;
+  --blue-3: #b8bb26;
+  --blue-4: #98971a;
+  --blue-5: #d3869b;
+
+  --green-1: #b8bb26;
+  --green-2: #98971a;
+  --green-3: #fabd2f;
+  --green-4: #fe8019;
+  --green-5: #d65d0e;
+
+  --yellow-1: #fabd2f;
+  --yellow-2: #fe8019;
+  --yellow-3: #fb4934;
+  --yellow-4: #d3869b;
+  --yellow-5: #458588;
+
+  --orange-1: #fe8019;
+  --orange-2: #fb4934;
+  --orange-3: #d3869b;
+  --orange-4: #fabd2f;
+  --orange-5: #b8bb26;
+
+  --red-1: #fb4934;
+  --red-2: #d3869b;
+  --red-3: #83a598;
+  --red-4: #458588;
+  --red-5: #98971a;
+
+  --purple-1: #d3869b;
+  --purple-2: #b16286;
+  --purple-3: #83a598;
+  --purple-4: #fabd2f;
+  --purple-5: #8ec07c;
+
+  --brown-1: #504945;
+  --brown-2: #665c54;
+  --brown-3: #7c6f64;
+  --brown-4: #928374;
+  --brown-5: #a89984;
+
+  --light-1: #ebdbb2;
+  --light-2: #d5c4a1;
+  --light-3: #bdae93;
+  --light-4: #83a598;
+  --light-5: #665c54;
+
+  --dark-1: #504945;
+  --dark-2: #3c3836;
+  --dark-3: #282828;
+  --dark-4: #1d2021;
+  --dark-5: #32302f;
+
+  --active-toggle-bg-color: var(--window-fg-color);
+  --active-toggle-fg-color: var(--window-bg-color);
+}
+
+toast {
+  background-color: var(--window-bg-color);
+  color: var(--window-fg-color);
+}
+
+.inline {
+  background-color: rgba(0, 0, 0, 0);
+}

@@ -25,7 +25,9 @@ from .utils import *
 from .custom_theme_page import CustomPage
 from .theme_page import ThemePage
 from .pref_page import PrefPage
+from .preferences import Preferences
 from .window_control_box import WindowControlBox
+from .theme_installer_dialog import ThemeInstallerPage
 
 def read_color_scheme(settings):
     try:
@@ -55,6 +57,24 @@ if("Cinnamon" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
         'org.Cinnamon'
     )
 
+def reset_gnome_shell():
+    proxy.call_sync("DisableExtension",
+        GLib.Variant("(s)", ("user-theme@gnome-shell-extensions.gcampax.github.com",)),
+        Gio.DBusCallFlags.NONE, -1, None)
+
+    proxy.call_sync("EnableExtension",
+        GLib.Variant("(s)", ("user-theme@gnome-shell-extensions.gcampax.github.com",)),
+        Gio.DBusCallFlags.NONE, -1, None)
+
+def reset_cinnamon():
+    proxy.call_sync(
+        "RestartCinnamon",
+        GLib.Variant("(b)", (True,)),
+        Gio.DBusCallFlags.NONE,
+        -1,
+        None
+    )
+
 gnome_shell_dir = os.path.join(GLib.getenv("HOME"), ".local", "share", "themes")
 
 @Gtk.Template(resource_path='/io/github/swordpuffin/rewaita/window.ui')
@@ -64,10 +84,11 @@ class RewaitaWindow(Adw.ApplicationWindow):
     main_box = Gtk.Template.Child()
     switcher = Gtk.Template.Child()
     toast_overlay = Gtk.Template.Child()
-    delete_button = Gtk.Template.Child()
     edit_button = Gtk.Template.Child()
+    headerbar = Gtk.Template.Child()
     endbox = Gtk.Template.Child()
     extra_css = set()
+    themes = dict()
 
     window_control_css = ""
     light_theme = ""
@@ -89,8 +110,8 @@ class RewaitaWindow(Adw.ApplicationWindow):
         for path in [gtk3_config_dir, gtk4_config_dir, gnome_shell_dir]:
             os.makedirs(path, exist_ok=True)
 
-        if(self.window_control != "default"):
-            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "window-controls", "gtk4", f"{self.window_control}.css"), "r") as f:
+        if(self.window_controls != "default"):
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "window-controls", "gtk4", f"{self.window_controls}.css"), "r") as f:
                 self.window_control_css = f.read()
 
         self.portal = Xdp.Portal()
@@ -100,25 +121,31 @@ class RewaitaWindow(Adw.ApplicationWindow):
         scroll_box = Gtk.ScrolledWindow(hexpand=True)
         self.main_box.append(scroll_box)
 
-        self.controls = self.endbox.get_parent().get_last_child() #Gets the window controls
+        self.controls = self.endbox.get_parent().get_last_child() # Gets the window controls
         self.theme_page = ThemePage(self)
-        self.theme_page.append(WindowControlBox(self, self.window_control))
+        self.theme_page.append(WindowControlBox(self, self.window_controls))
         self.custom_page = CustomPage(self)
 
+        self.spinner = Gtk.Spinner(margin_start=8)
+        self.back_button = Gtk.Button(icon_name="pan-start-symbolic", visible=False)
+        self.back_button.connect("clicked", lambda d: self.switcher.get_stack().set_visible_child_name("theming"))
+
+        header_box = Gtk.Box()
+        header_box.append(self.back_button)
+        header_box.append(self.spinner)
+
+        self.headerbar.pack_start(header_box)
         stack = Adw.ViewStack(enable_transitions=True, vhomogeneous=False)
         stack.connect("notify::visible-child", self.on_page_changed)
         self.switcher.set_stack(stack)
         stack.add_titled_with_icon(self.theme_page, "theming", _("Theming"), "brush-symbolic")
         stack.add_titled_with_icon(Adw.Clamp(child=self.custom_page, maximum_size=850), "custom", _("Custom"), "hammer-symbolic")
         stack.add_titled_with_icon(Adw.Clamp(child=PrefPage(self), maximum_size=850), "pref", _("Fine Tune"), "emblem-system-symbolic")
+        stack.add_named(ThemeInstallerPage(self.theme_page, self), "install")
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         box.append(stack)
         scroll_box.set_child(box)
-
-        delete = Gio.SimpleAction.new(name="trash")
-        delete.connect("activate", delete_items, self.delete_button, self)
-        self.add_action(delete)
 
         edit = Gio.SimpleAction.new(name="edit")
         edit.connect("activate", edit_items, self.edit_button, self, stack)
@@ -126,10 +153,8 @@ class RewaitaWindow(Adw.ApplicationWindow):
 
     def on_page_changed(self, stack, _):
         if(stack.get_visible_child_name() != "theming"):
-            self.delete_button.set_visible(False)
             self.edit_button.set_visible(False)
         else:
-            self.delete_button.set_visible(True)
             self.edit_button.set_visible(True)
 
     def on_theme_selected(self):
@@ -148,12 +173,12 @@ class RewaitaWindow(Adw.ApplicationWindow):
             extra_css_string += item
         extras = self.window_control_css + extra_css_string
         if(theme_name == "default"):
-            set_to_default(proxy)
+            set_to_default(reset_gnome_shell, reset_cinnamon)
             open_toast(self, _("Theme has been reset to default"))
             return
 
-        theme_file = os.path.join(self.data_dir, theme_type, theme_name)
-        self.controls.set_css_classes([self.window_control])
+        theme_file = os.path.join(self.data_dir, "themes", theme_type, theme_name)
+        self.controls.set_css_classes([self.window_controls])
 
         try:
             gtk_css = open(theme_file).read()
@@ -185,7 +210,7 @@ class RewaitaWindow(Adw.ApplicationWindow):
         colors["accent-fg-color"] = accent_fg
         extras = "\n" + extras + f"\n@define-color accent_bg_color {accent_color};\n@define-color accent_fg_color {accent_fg};"
 
-        if(self.window_control == "breeze"):
+        if(self.window_controls == "breeze"):
             with open(os.path.join(gtk4_config_dir, "minimize-symbolic.svg"), "w") as f:
                 f.write("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"> <path fill=\"#bebebe\" d=\"M2.8 6.4 3.9 5.3 8 9.4 12.1 5.3 13.2 6.4 8 11.6z\"/></svg>")
             with open(os.path.join(gtk4_config_dir, "maximize-symbolic.svg"), "w") as f:
@@ -200,8 +225,9 @@ class RewaitaWindow(Adw.ApplicationWindow):
         add_css_provider(gtk_css + extras, (accent_color, accent_fg))
         parse_gtk_theme(
             colors,
-            self.window_control,
-            proxy
+            self.window_controls,
+            reset_gnome_shell,
+            reset_cinnamon
         )
 
         hot_reload()
@@ -215,7 +241,7 @@ class RewaitaWindow(Adw.ApplicationWindow):
             control_button = control.get_first_child()
             control_button.remove_css_class("active-scheme")
 
-        self.window_control = control_file
+        self.window_controls = control_file
         button.add_css_class("active-scheme")
         self.on_theme_selected()
 
@@ -250,27 +276,5 @@ class RewaitaWindow(Adw.ApplicationWindow):
             button.add_css_class("active-scheme")
 
     def save_prefs(self):
-        values = {
-            "light-theme": self.light_theme,
-            "dark-theme": self.dark_theme,
-            "window-controls": self.window_control,
-            "modify-gtk3-theme": self.modify_gtk3_theme,
-            "modify-gnome-shell": self.modify_gnome_shell,
-            "modify-cinnamon-shell": self.modify_cinnamon_shell,
-            "run-in-background": self.run_in_background,
-            "transparency": self.transparency,
-            "window": self.borders,
-            "sharp": self.sharp,
-            "accent-fg": self.accent_fg,
-            "accent-tabs": self.accent_tabs,
-            "firefox-theme": self.firefox_theme,
-            "blur": self.blur,
-            "light-text": self.light_text,
-            "dark-panel": self.dark_panel,
-            "trans-panel": self.trans_panel,
-            "no-pills": self.no_pills,
-            "accent": self.accent
-        }
-
         prefs = Preferences()
-        prefs.save(values)
+        prefs.save(self)

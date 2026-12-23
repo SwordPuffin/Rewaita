@@ -19,7 +19,7 @@
 
 import gi
 from gi.repository import Gtk, Adw, GLib
-from .utils import Preferences
+from .preferences import Preferences
 # import colorsys
 
 # def hex_to_rgb(hex_color):

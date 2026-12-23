@@ -18,9 +18,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 import gi
-from gi.repository import Gtk, Adw, GLib
-from .utils import Preferences
+from gi.repository import Gtk, Adw, GLib, Gdk
+from .preferences import Preferences
 from .css_templates import transparency_css, border_css, sharp_corners_css, accent_tab_css_gtk4, window_blur, dialog_blur
+
+DEFAULT_PANEL_COLOR = "rgba(0, 0, 0, 1)"
 
 options = [
     (
@@ -42,13 +44,13 @@ options = [
         sharp_corners_css,
     ),
     (
-        "accent-fg",
+        "accent_fg",
         _("Use Light Accent Foreground Color"),
         _("May work better for some themes or accents"),
         "",
     ),
     (
-        "accent-tabs",
+        "accent_tabs",
         _("Use Accent Color for Selected Tabs"),
         _("Only applies to GTK4 application and GNOME Shell"),
         accent_tab_css_gtk4,
@@ -60,43 +62,24 @@ options = [
         ""
     ),
     (
-        "light-text",
+        "light_text",
         _("Force Light Text in Overview"),
         _("Might be useful for Blur my Shell users"),
         "",
     ),
     (
-        "dark-panel",
-        _("Keep Top Panel Dark"),
-        _("The bar will stay dark regardless of theme"),
+        "modify_panel_background",
+        _("Top Panel Background"),
+        _("Choose a custom background color for the top panel"),
         "",
     ),
     (
-        "trans-panel",
-        _("Transparent Top Panel"),
-        _("Makes the Top Panel Background Transparent"),
-        "",
-    ),
-    (
-        "no-pills",
+        "no_pills",
         _("Reduce Rounding on Pill Buttons"),
         _("Smoothens all pill button on the top panel"),
         "",
     ),
 ]
-
-keys = {
-    "transparency": "transparency",
-    "window": "borders",
-    "sharp": "sharp",
-    "accent-fg": "accent_fg",
-    "accent-tabs": "accent_tabs",
-    "blur": "blur",
-    "light-text": "light_text",
-    "dark-panel": "dark_panel",
-    "trans-panel": "trans_panel",
-    "no-pills": "no_pills"
-}
 
 accent_fg_options = Gtk.StringList()
 accent_fg_options.append(_("In Neither"))
@@ -109,9 +92,14 @@ blur_options.append(_("No Blur"))
 blur_options.append(_("Full window"))
 blur_options.append(_("Dialogs/popovers"))
 
+panel_options = Gtk.StringList()
+panel_options.append(_("Don't Change"))
+panel_options.append(_("Custom Color"))
+
 list_options = {
     "accent-fg": accent_fg_options,
     "blur": blur_options,
+    "modify_panel_background": panel_options,
 }
 
 blur_css = {
@@ -125,6 +113,7 @@ class OptionsBox(Adw.PreferencesGroup):
             title=_("Extra Options"),
         )
         self.parent = parent
+        self.panel_color_row = None
 
         pref = Preferences()
         for key, label, subtitle, css in options:
@@ -153,15 +142,41 @@ class OptionsBox(Adw.PreferencesGroup):
 
             self.add(row)
 
+            if(key == "modify_panel_background"):
+                self.panel_color_row = self.build_panel_color_row(pref.get("panel_bg_color"))
+                self.panel_color_row.set_visible(selected == 1)
+                self.add(self.panel_color_row)
+
+    def build_panel_color_row(self, saved):
+        rgba = Gdk.RGBA()
+        if(not saved or not rgba.parse(saved)):
+            rgba.parse(DEFAULT_PANEL_COLOR)
+        self.parent.panel_color = rgba.to_string()
+
+        dialog = Gtk.ColorDialog(with_alpha=True, title=_("Panel Background Color"))
+        button = Gtk.ColorDialogButton(dialog=dialog, rgba=rgba, valign=Gtk.Align.CENTER)
+        button.connect("notify::rgba", self.on_panel_color_changed)
+
+        row = Adw.ActionRow(title=_("Panel Color"), subtitle=_("Lower the opacity for a transparent panel"))
+        row.add_suffix(button)
+        row.set_activatable_widget(button)
+        return row
+
+    def on_panel_color_changed(self, button, _pspec):
+        self.parent.panel_bg_color = button.get_rgba().to_string()
+        self.parent.on_theme_selected()
+
     def on_row_selected(self, row, _pspec, css, key):
         if(isinstance(row, Adw.ComboRow)):
             value = row.get_selected()
         else:
             value = row.get_active()
 
-        attr = keys.get(key)
-        if(attr):
-            setattr(self.parent, attr, value)
+        if(key):
+            setattr(self.parent, key, value)
+
+        if(key == "modify_panel_background" and self.panel_color_row is not None):
+            self.panel_color_row.set_visible(value == 1)
 
         if(key == "blur"):
             for c in blur_css.values():
@@ -175,4 +190,3 @@ class OptionsBox(Adw.PreferencesGroup):
                 self.parent.extra_css.discard(css)
 
         self.parent.on_theme_selected()
-

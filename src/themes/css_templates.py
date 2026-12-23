@@ -223,15 +223,18 @@ sheet > * {
 
 dialog_blur = """
 .shortcuts,
-popover > contents,
-popover > arrow,
+popover contents,
+popover arrow,
 sheet {
-  background-color: color-mix(in srgb, var(--window-bg-color) 50%, transparent);
-  backdrop-filter: blur(12px);
+  background-color: color-mix(in srgb, var(--window-bg-color) 50%, transparent); backdrop-filter: blur(12px);
 }
 
 sheet > * {
 	opacity: 0.72;
+}
+
+popover treeview {
+  background-color: transparent;
 }
 """
 ###############################################
@@ -260,15 +263,79 @@ DEFAULT_TEMPLATE = """
   --window-border-color: {border-color};
 }}
 
-*:not(.footer-button, .footer-button *, .text-link,
+:root {{
+  --toolbar-bgcolor: var(--headerbar-bg-color);
+  --toolbar-color: var(--window-fg-color);
+  --toolbar-field-background-color: var(--card-bg-color);
+  --toolbar-field-color: var(--window-fg-color);
+  --toolbar-field-focus-background-color: var(--card-bg-color);
+  --toolbar-field-focus-color: var(--window-fg-color);
+  --toolbar-field-border-color: transparent;
+  --toolbar-field-focus-border-color: var(--accent-color);
+  --toolbar-field-text-color-focus: var(--window-fg-color);
+  --toolbox-non-lwt-bgcolor: var(--headerbar-bg-color);
+  --toolbox-non-lwt-textcolor: var(--window-fg-color);
+  --tab-selected-bgcolor: var(--card-bg-color);
+  --tab-selected-textcolor: var(--window-fg-color);
+  --tab-loading-fill: var(--accent-color);
+  --tab-attention-icon-color: var(--accent-color);
+  --tabpanel-background-color: var(--view-bg-color);
+  --toolbarbutton-icon-fill: var(--card-fg-color);
+  --toolbarbutton-icon-fill-attention: var(--accent-color);
+  --toolbarbutton-hover-background: var(--card-bg-color);
+  --toolbarbutton-active-background: var(--card-bg-color);
+  --arrowpanel-background: var(--window-bg-color);
+  --arrowpanel-color: var(--window-fg-color);
+  --arrowpanel-border-color: var(--window-border-color);
+  --arrowpanel-dimmed: var(--card-bg-color);
+  --urlbarView-highlight-background: var(--headerbar-bg-color);
+  --urlbarView-hover-background: var(--headerbar-bg-color);
+  --urlbarView-highlight-color: var(--window-fg-color);
+  --urlbar-box-bgcolor: var(--card-bg-color);
+  --urlbar-box-hover-bgcolor: var(--card-bg-color);
+  --sidebar-background-color: var(--sidebar-bg-color);
+  --sidebar-text-color: var(--sidebar-fg-color);
+  --focus-outline-color: var(--accent-color);
+  --button-bgcolor: var(--card-bg-color);
+  --button-hover-bgcolor: var(--headerbar-bg-color);
+  --button-primary-bgcolor: var(--accent-color);
+  --button-primary-color: var(--accent-fg-color);
+}}
+
+:where(*:not(.footer-button, .footer-button *, .text-link,
       .titlebar-button *, separator, input[type="checkbox"],
-      menuseparator, toolbarseparator, .urlbarView-url) {{
+      menuseparator, toolbarseparator, .urlbarView-url, [disabled])) {{
     color: var(--window-fg-color) !important;
-    --toolbar-field-text-color-focus: var(window-fg-color) !important;
+}}
+
+
+:where([disabled]) {{
+    color: color-mix(in srgb, var(--window-fg-color) 50%, transparent) !important;
 }}
 
 separator, toolbarseparator, menuseparator {{
     color: var(--card-bg-color) !important;
+}}
+
+::selection {{
+  background-color: var(--accent-color) !important;
+  color: var(--accent-fg-color) !important;
+}}
+
+#input {{
+    background-color: var(--card-bg-color) !important;
+    border: none !important;
+    color: var(--window-fg-color) !important;
+}}
+
+panel-list {{
+    background-color: var(--window-bg-color) !important;
+    border: var(--window-border-color) !important;
+    color: var(--window-fg-color) !important;
+}}
+
+moz-message-bar {{
+    background-color: var(--card-bg-color) !important;
 }}
 
 #main-window,
@@ -277,19 +344,144 @@ separator, toolbarseparator, menuseparator {{
   color: var(--window-fg-color) !important;
 }}
 
+#titlebar,
+.titlebar-spacer {{
+  background-color: transparent !important;
+}}
+
+.titlebar-button {{
+  background-color: transparent !important;
+  color: var(--window-fg-color) !important;
+  fill: var(--window-fg-color) !important;
+}}
+
 #star-button {{
 	&[starred] {{
 		fill: var(--accent-color) !important;
 	}}
 }}
 
-#input:not([type="checkbox"]) {{
+#nav-bar,
+#navigator-toolbox,
+#toolbar-menubar,
+.browser-toolbar {{
+  background-color: var(--headerbar-bg-color) !important;
+  color: var(--headerbar-fg-color) !important;
+  border-color: var(--card-bg-color) !important;
+}}
+
+#TabsToolbar,
+.tabbrowser-arrowscrollbox,
+#tabbrowser-arrowscrollbox {{
+  background-color: var(--window-bg-color) !important;
+}}
+
+.tabbrowser-tab .tab-background {{
+  background-color: var(--window-bg-color) !important;
+}}
+
+.tabbrowser-tab[selected] .tab-background,
+.tabbrowser-tab[multiselected] .tab-background {{
+  background-color: var(--card-bg-color) !important;
+}}
+
+.tabbrowser-tab:not([selected]):hover .tab-background {{
+  background-color: var(--card-bg-color) !important;
+}}
+
+.tab-context-line {{
+  background-color: var(--accent-color) !important;
+}}
+
+.tab-throbber[busy],
+.tab-throbber[progress] {{
+  --tab-loading-fill: var(--accent-color) !important;
+}}
+
+.tab-icon-stack,
+.tab-icon-image,
+.tab-secondary-label,
+.tab-label-container {{
+  color: var(--card-fg-color) !important;
+  fill: var(--card-fg-color) !important;
+}}
+
+.tabbrowser-tab .tab-label {{
+  color: var(--card-fg-color) !important;
+}}
+
+.tabbrowser-tab[selected] .tab-label,
+.tabbrowser-tab:not([selected]):hover .tab-label {{
+  color: var(--window-fg-color) !important;
+}}
+
+.tab-close-button {{
+  color: var(--window-fg-color) !important;
+  fill: var(--card-fg-color) !important;
+}}
+
+#tabs-newtab-button,
+.tabs-newtab-button,
+#alltabs-button {{
+  color: var(--card-fg-color) !important;
+  fill: var(--card-fg-color) !important;
+}}
+
+#sidebar-main > * #tabs-newtab-button:hover,
+#sidebar-main > * .tabs-newtab-button:hover {{
+  background-color: var(--card-bg-color) !important;
+}}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected]):not([multiselected]) .tab-background {{
+  background-color: transparent !important;
+}}
+
+/* keep the hover highlight */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected]):not([multiselected]):hover .tab-background {{
+  background-color: var(--card-bg-color) !important;
+}}
+
+#tabbrowser-tabs[orient="vertical"] #tabs-newtab-button:hover,
+#vertical-tabs-newtab-button:hover {{
+    background-color: var(--card-bg-color) !important;
+}}
+
+/* tab groups */
+tab-group {{
+  --tab-group-color: var(--accent-color);
+  --tab-group-color-invert: var(--accent-fg-color);
+}}
+
+.tab-group-label {{
+  color: var(--accent-fg-color) !important;
+}}
+
+.tab-group-line {{
+  background-color: var(--accent-color) !important;
+}}
+
+splitter,
+#sidebar-splitter {{
+  background-color: var(--card-bg-color) !important;
+  border-color: var(--card-bg-color) !important;
+}}
+
+/* ========================================================================
+   5. FORM CONTROLS
+   ======================================================================== */
+input:not([type="checkbox"]):not(#urlbar-input):not(.urlbar-input),
+textbox,
+html|textarea,
+html|select,
+menulist {{
   background-color: var(--headerbar-bg-color) !important;
   border: none !important;
   outline: none !important;
 }}
 
-#input:not([type="checkbox"]):focus {{
+input:not([type="checkbox"]):not(#urlbar-input):not(.urlbar-input):focus,
+textbox:focus-within,
+html|textarea:focus {{
   border: 2px var(--accent-color) solid !important;
 }}
 
@@ -315,64 +507,22 @@ checkbox:not(.treenode-checkbox) > .checkbox-check[checked] {{
 	-moz-context-properties: fill;
 }}
 
-#nav-bar,
-#navigator-toolbox,
-#toolbar-menubar,
-.browser-toolbar {{
+radio .radio-check {{
   background-color: var(--headerbar-bg-color) !important;
-  color: var(--headerbar-fg-color) !important;
-  border-color: var(--card-bg-color) !important;
+  border-color: var(--card-fg-color) !important;
 }}
 
-#TabsToolbar,
-.tabbrowser-arrowscrollbox {{
-  background-color: var(--window-bg-color) !important;
+radio[selected] .radio-check,
+radio .radio-check[selected] {{
+  background-color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
 }}
 
-.tabbrowser-tab .tab-background {{
-  background-color: var(--window-bg-color) !important;
-}}
-
-.tabbrowser-tab[selected] .tab-background {{
-  background-color: var(--card-bg-color) !important;
-}}
-
-.tabbrowser-tab:not([selected]):hover .tab-background {{
-  background-color: var(--card-bg-color) !important;
-}}
-
-.tabbrowser-tab .tab-label {{
-  color: var(--card-fg-color) !important;
-}}
-
-.tabbrowser-tab[selected] .tab-label,
-.tabbrowser-tab:not([selected]):hover .tab-label {{
-  color: var(--window-fg-color) !important;
-}}
-
-.tab-close-button {{
-  color: var(--window-fg-color) !important;
-  fill: var(--card-fg-color) !important;
-}}
-
-#tabs-newtab-button,
-.tabs-newtab-button {{
-  color: var(--card-fg-color) !important;
-  fill: var(--card-fg-color) !important;
-}}
-
-#sidebar-main > * #tabs-newtab-button:hover,
-#sidebar-main > * .tabs-newtab-button:hover {{
-  background-color: var(--card-bg-color) !important;
-}}
-
-#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected]):not([multiselected]) .tab-background {{
-  background-color: transparent !important;
-}}
-
-/* keep the hover highlight */
-#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected]):not([multiselected]):hover .tab-background {{
-  background-color: var(--card-bg-color) !important;
+moz-toggle {{
+  --toggle-background-color: var(--headerbar-bg-color);
+  --toggle-background-color-pressed: var(--accent-color);
+  --toggle-border-color: var(--card-fg-color);
+  --toggle-dot-background-color: var(--window-fg-color);
 }}
 
 .button-background.labelled {{
@@ -383,8 +533,14 @@ checkbox:not(.treenode-checkbox) > .checkbox-check[checked] {{
     filter: brightness(110%) !important;
 }}
 
+/* ========================================================================
+   6. URLBAR, SEARCH, PAGE ACTIONS
+   ======================================================================== */
 #urlbar,
-#urlbar-background {{
+#urlbar-background,
+.urlbar-input-container,
+#searchbar,
+.searchbar-textbox {{
   background-color: var(--card-bg-color) !important;
   color: var(--window-fg-color) !important;
   border-color: var(--card-bg-color) !important;
@@ -403,6 +559,7 @@ checkbox:not(.treenode-checkbox) > .checkbox-check[checked] {{
 #urlbar-input,
 .urlbar-input {{
   color: var(--window-fg-color) !important;
+  background-color: transparent !important;
 }}
 
 .urlbarView-row[label]::before {{
@@ -410,14 +567,80 @@ checkbox:not(.treenode-checkbox) > .checkbox-check[checked] {{
 }}
 
 #identity-box,
-#identity-icon {{
+#identity-icon,
+#identity-permission-box,
+#notification-popup-box,
+#urlbar-label-box,
+.urlbar-page-action,
+#page-action-buttons {{
   color: var(--card-fg-color) !important;
   fill: var(--card-fg-color) !important;
+}}
+
+#urlbar-searchmode-switcher,
+.urlbar-searchmode-button {{
+  background-color: transparent !important;
+  color: var(--card-fg-color) !important;
+}}
+
+#urlbar-searchmode-switcher:hover,
+.urlbar-searchmode-button:hover {{
+  background-color: var(--headerbar-bg-color) !important;
 }}
 
 #tracking-protection-icon-container {{
   color: var(--accent-color) !important;
   fill: var(--accent-color) !important;
+}}
+
+#unified-extensions-button {{
+  color: var(--card-fg-color) !important;
+  fill: var(--card-fg-color) !important;
+}}
+
+.urlbar-background,
+.urlbarView-background,
+.urlbarView-body-inner,
+#PopupSearchAutoComplete {{
+  background-color: var(--card-bg-color) !important;
+  border-color: var(--card-bg-color) !important;
+}}
+
+.urlbarView-row,
+.urlbarView-title,
+.urlbarView-action {{
+  color: var(--window-fg-color) !important;
+}}
+
+.urlbarView-row[selected],
+.urlbarView-row:hover {{
+  background-color: var(--headerbar-bg-color) !important;
+}}
+
+.urlbarView-button:hover {{
+    background-color: var(--window-fg-color) !important;
+    color: var(--window-bg-color) !important;
+}}
+
+.urlbarView-url,
+.urlbarView-emphasize {{
+  color: var(--accent-color) !important;
+}}
+
+.urlbarView-tags,
+.urlbarView-title-separator {{
+  color: var(--card-fg-color) !important;
+}}
+
+.search-one-offs,
+.searchbar-engine-one-off-item {{
+  background-color: transparent !important;
+  color: var(--card-fg-color) !important;
+}}
+
+.searchbar-engine-one-off-item:hover,
+.searchbar-engine-one-off-item[selected] {{
+  background-color: var(--headerbar-bg-color) !important;
 }}
 
 toolbar toolbarbutton, .toolbarbutton-1 {{
@@ -445,11 +668,6 @@ toolbar toolbarbutton:hover {{
   background-color: transparent !important;
 }}
 
-#tabbrowser-tabs[orient="vertical"] #tabs-newtab-button:hover,
-#vertical-tabs-newtab-button:hover {{
-    background-color: var(--card-bg-color) !important;
-}}
-
 .toolbarbutton-1:not([disabled]):hover > .toolbarbutton-icon {{
   background-color: var(--card-bg-color) !important;
 }}
@@ -460,6 +678,12 @@ toolbar toolbarbutton[open="true"] {{
   background-color: transparent !important;
   color: var(--window-fg-color) !important;
   fill: var(--window-fg-color) !important;
+}}
+
+#downloads-button[attention],
+#downloads-button[attention="success"] {{
+  color: var(--accent-color) !important;
+  fill: var(--accent-color) !important;
 }}
 
 #PersonalToolbar,
@@ -480,6 +704,9 @@ toolbar toolbarbutton[open="true"] {{
   color: var(--window-fg-color) !important;
 }}
 
+/* ========================================================================
+   9. MENUS, PANELS, POPUPS
+   ======================================================================== */
 menupopup,
 panel,
 .panel-arrowcontent {{
@@ -517,8 +744,33 @@ panel, panel[remote] {{
   background: var(--window-bg-color) !important;
 }}
 
+#appMenu-mainView,
+.PanelUI-subView,
+.panel-header,
+.panel-subview-body,
+.panel-banner-item {{
+  background-color: var(--window-bg-color) !important;
+  color: var(--window-fg-color) !important;
+}}
+
+.subviewbutton {{
+  background-color: transparent !important;
+  color: var(--window-fg-color) !important;
+}}
+
+.subviewbutton:not([disabled]):hover,
+.subviewbutton:not([disabled])[_moz-menuactive],
+.subviewbutton[checked="true"] {{
+  background-color: var(--card-bg-color) !important;
+  color: var(--window-fg-color) !important;
+}}
+
 menuitem,
-menu {{
+menu,
+menucaption,
+.menu-accel,
+.menu-text,
+.menu-iconic-icon {{
   color: var(--window-fg-color) !important;
 }}
 
@@ -532,6 +784,39 @@ menu[_moz-menuactive="true"] {{
 
 menuseparator {{
   border-color: var(--window-fg-color) !important;
+}}
+
+/* info popups from the urlbar */
+#identity-popup,
+#protections-popup,
+#permission-popup,
+#unified-extensions-view,
+.identity-popup-section,
+.protections-popup-category,
+.protections-popup-footer,
+.permission-popup-permission-item {{
+  background-color: var(--window-bg-color) !important;
+  color: var(--window-fg-color) !important;
+}}
+
+.protections-popup-category:hover {{
+  background-color: var(--card-bg-color) !important;
+}}
+
+.unified-extensions-item {{
+    background-color: transparent !important;
+}}
+
+popupnotification,
+.popup-notification-body,
+.popup-notification-header {{
+  background-color: var(--window-bg-color) !important;
+  color: var(--window-fg-color) !important;
+}}
+
+.popup-notification-primary-button {{
+  background-color: var(--accent-color) !important;
+  color: var(--accent-fg-color) !important;
 }}
 
 .popup-notification-secondary-button {{
@@ -552,6 +837,28 @@ menuseparator {{
     filter: brightness(110%) !important;
 }}
 
+#PopupAutoComplete {{
+  --panel-background-color: var(--window-bg-color) !important;
+  --panel-border-color: var(--window-border-color) !important;
+}}
+
+#tab-preview-panel {{
+  --panel-background-color: var(--window-bg-color) !important;
+  --panel-border-color: var(--window-border-color) !important;
+  color: var(--window-fg-color) !important;
+}}
+
+tooltip,
+.tooltip-label,
+.tab-preview {{
+  background-color: var(--card-bg-color) !important;
+  color: var(--window-fg-color) !important;
+  border-color: var(--window-border-color) !important;
+}}
+
+/* ========================================================================
+   10. SIDEBAR
+   ======================================================================== */
 #sidebar-box,
 #sidebar {{
   background-color: var(--sidebar-bg-color) !important;
@@ -565,6 +872,17 @@ menuseparator {{
   border-color: var(--card-bg-color) !important;
 }}
 
+/* #sidebar-main is a shadow-DOM component: only variables reach inside it */
+#sidebar-main {{
+  --sidebar-background-color: var(--sidebar-bg-color);
+  --sidebar-text-color: var(--sidebar-fg-color);
+  --button-background-color-hover: var(--card-bg-color);
+  --button-background-color-active: var(--card-bg-color);
+}}
+
+/* ========================================================================
+   11. FIND BAR, NOTIFICATIONS, SCROLLBARS, STATUS
+   ======================================================================== */
 findbar,
 #FindToolbar,
 .findbar-container {{
@@ -579,12 +897,26 @@ findbar,
   border-color: var(--card-bg-color) !important;
 }}
 
+.findbar-textbox[status="notfound"] {{
+  background-color: color-mix(in srgb, var(--red-1) 30%, var(--view-bg-color)) !important;
+}}
+
+.findbar-button,
+.findbar-closebutton,
+.findbar-find-status {{
+  color: var(--card-fg-color) !important;
+  fill: var(--card-fg-color) !important;
+}}
+
 .found-matches {{
   color: var(--accent-color) !important;
 }}
 
 notification,
-.notificationbox-stack {{
+.notification-message,
+.notificationbox,
+.notificationbox-stack,
+.infobar {{
   background-color: var(--card-bg-color) !important;
   color: var(--window-fg-color) !important;
   border-color: var(--card-bg-color) !important;
@@ -603,34 +935,8 @@ scrollbar thumb:hover {{
   background-color: var(--card-fg-color) !important;
 }}
 
-.urlbar-background,
-.urlbarView-background {{
-  background-color: var(--card-bg-color) !important;
-  border-color: var(--card-bg-color) !important;
-}}
-
-.urlbarView-row {{
-  color: var(--window-fg-color) !important;
-}}
-
-.urlbarView-row[selected],
-.urlbarView-row:hover {{
-  background-color: var(--headerbar-bg-color) !important;
-}}
-
-.urlbarView-button:hover {{
-    background-color: var(--window-fg-color) !important;
-    color: var(--window-bg-color) !important;
-}}
-
-.urlbarView-url,
-.urlbarView-emphasize {{
-  color: var(--accent-color) !important;
-}}
-
-.urlbarView-tags,
-.urlbarView-title-separator {{
-  color: var(--card-fg-color) !important;
+* {{
+  scrollbar-color: var(--card-fg-color) var(--card-bg-color);
 }}
 
 #statuspanel-label {{
@@ -639,28 +945,15 @@ scrollbar thumb:hover {{
   border-color: var(--card-bg-color) !important;
 }}
 
-#downloads-button[attention],
-#downloads-button[attention="success"] {{
-  color: var(--accent-color) !important;
-  fill: var(--accent-color) !important;
-}}
-
-popupnotification {{
-  background-color: var(--window-bg-color) !important;
+#fullscreen-warning,
+#fullscreen-exit-button {{
+  background-color: var(--card-bg-color) !important;
   color: var(--window-fg-color) !important;
 }}
 
-#PopupAutoComplete {{
-  --panel-background-color: var(--window-bg-color) !important;
-  --panel-border-color: var(--window-border-color) !important;
-}}
-
-#tab-preview-panel {{
-  --panel-background-color: var(--window-bg-color) !important;
-  --panel-border-color: var(--window-border-color) !important;
-  color: var(--window-fg-color) !important;
-}}
-
+/* ========================================================================
+   12. BOOKMARK EDIT PANEL
+   ======================================================================== */
 #editBMPanel_namePicker,
 #editBMPanel_tagsField {{
   border: none !important;
@@ -681,12 +974,61 @@ popupnotification {{
   border: none !important;
 }}
 
+/* ========================================================================
+   13. DOWNLOADS PANEL, LIBRARY, TREES
+   ======================================================================== */
+#downloadsPanel,
+#downloadsListBox,
+#downloadsFooter,
+richlistbox,
+richlistitem,
+.downloadMainArea,
+.downloadDetails {{
+  background-color: var(--window-bg-color) !important;
+  color: var(--window-fg-color) !important;
+}}
+
+richlistitem[selected],
+richlistitem:hover {{
+  background-color: var(--card-bg-color) !important;
+}}
+
+#placesToolbar,
+#places-treecontainer,
+tree,
+treechildren,
+treecol,
+.tree-columnpicker {{
+  background-color: var(--view-bg-color) !important;
+  color: var(--view-fg-color) !important;
+  border-color: var(--card-bg-color) !important;
+}}
+
+treechildren::-moz-tree-row(selected),
+treechildren::-moz-tree-row(hover) {{
+  background-color: var(--card-bg-color) !important;
+}}
+
+treechildren::-moz-tree-cell-text(selected) {{
+  color: var(--window-fg-color) !important;
+}}
+
+/* ========================================================================
+   14. CUSTOMIZE MODE, DIALOGS
+   ======================================================================== */
 #customization-content-container {{
     background-color: var(--window-bg-color) !important;
 }}
 
 #customization-panel-container .panel-arrowcontent, #customization-footer {{
     background-color: var(--card-bg-color) !important;
+}}
+
+#customization-container,
+#customization-palette,
+#customization-header {{
+  background-color: var(--window-bg-color) !important;
+  color: var(--window-fg-color) !important;
 }}
 
 .footer-button:not([disabled]) {{
@@ -710,6 +1052,7 @@ popupnotification {{
 #commonDialog, #commonDialogWindow {{
     --background-color-canvas: var(--window-bg-color) !important;
 }}
+
 button {{
   --button-background-color-primary: var(--card-bg-color) !important;
   --button-background-color-primary-hover: var(--headerbar-bg-color) !important;
@@ -736,9 +1079,22 @@ menupopup::part(content),
 #commonDialog,
 #commonDialogWindow,
 dialog,
+dialog-box,
 .dialogBox,
-.dialogFrame {{
+.dialogFrame,
+.tab-dialog-box,
+.dialogOverlay,
+.dialog-button-box {{
   border: 1px solid var(--window-border-color) !important;
+}}
+
+dialog,
+dialog-box,
+.dialogBox,
+.tab-dialog-box,
+.dialog-button-box {{
+  background-color: var(--window-bg-color) !important;
+  color: var(--window-fg-color) !important;
 }}
 """
 

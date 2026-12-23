@@ -17,11 +17,12 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-import gi, os,  shutil, json
+import gi, os,  shutil
 from gi.repository import Gtk, Gdk, Gio, GLib, Xdp, Adw
 from .css_templates import no_pill_css, accent_tab_css_gs
 from .firefox_gnome_theme import FirefoxGnomeThemePlugin
 from .loading_dialog import LoadingDialog
+from .preferences import Preferences
 
 settings = Xdp.Portal().get_settings()
 css_provider = Gtk.CssProvider()
@@ -29,88 +30,6 @@ firefox_theme_plugin = FirefoxGnomeThemePlugin()
 dir = os.path.dirname(os.path.abspath(__file__))
 gtk3_config_dir = os.path.join(os.path.expanduser("~/.config"), "gtk-3.0")
 gtk4_config_dir = os.path.join(os.path.expanduser("~/.config"), "gtk-4.0")
-
-class Preferences:
-    DEFAULTS = {
-        "light-theme": "default",
-        "dark-theme": "default",
-        "window-controls": "default",
-        "modify-gtk3-theme": True,
-        "modify-gnome-shell": True,
-        "modify-cinnamon-shell": True,
-        "run-in-background": True,
-        "transparency": False,
-        "window": False,
-        "sharp": False,
-        "firefox-theme": False,
-        "accent-fg": 0,
-        "accent-tabs": False,
-        "blur": 0,
-        "light-text": False,
-        "dark-panel": False,
-        "trans-panel": False,
-        "no-pills": False,
-        "accent": "'blue'"
-    }
-
-    def __init__(self):
-        self.pref_dir = GLib.get_user_data_dir()
-        self.pref_file = os.path.join(self.pref_dir, "prefs.json")
-        self.make_file()
-
-    def make_file(self):
-        if(not os.path.exists(self.pref_file)):
-            self.save(self.DEFAULTS)
-
-    def get(self, key):
-        try:
-            with open(self.pref_file, "r") as f:
-                prefs = json.load(f)
-                return prefs.get(key, self.DEFAULTS.get(key))
-        except:
-            self.make_file()
-            return self.DEFAULTS.get(key)
-
-    def set(self, key, value):
-        try:
-            with open(self.pref_file, "r") as f:
-                prefs = json.load(f)
-        except:
-            prefs = dict(self.DEFAULTS)
-
-        prefs[key] = value
-        self.save(prefs)
-
-    def save(self, data):
-        os.makedirs(self.pref_dir, exist_ok=True)
-        with open(self.pref_file, "w") as f:
-            json.dump(data, f, indent=4)
-
-    def get_all(self):
-        try:
-            with open(self.pref_file, "r") as f:
-                return json.load(f)
-        except:
-            self.make_file()
-            return dict(self.DEFAULTS)
-
-def reset_gnome_shell(proxy):
-    proxy.call_sync("DisableExtension",
-        GLib.Variant("(s)", ("user-theme@gnome-shell-extensions.gcampax.github.com",)),
-        Gio.DBusCallFlags.NONE, -1, None)
-
-    proxy.call_sync("EnableExtension",
-        GLib.Variant("(s)", ("user-theme@gnome-shell-extensions.gcampax.github.com",)),
-        Gio.DBusCallFlags.NONE, -1, None)
-
-def reset_cinnamon(proxy):
-    proxy.call_sync(
-        "RestartCinnamon",
-        GLib.Variant("(b)", (True,)),
-        Gio.DBusCallFlags.NONE,
-        -1,
-        None
-    )
 
 def create_companion_file(main_file, companion_content):
     directory = os.path.dirname(main_file) or "."
@@ -190,13 +109,13 @@ def hot_reload():
         return # Hot reload is not available
 
     s = Gio.Settings.new(schema_id)
-    s.set_boolean("high-contrast", True)
+    high_contrast = s.get_boolean("high-contrast")
+    s.set_boolean("high-contrast", not high_contrast)
     Gio.Settings.sync()
-    s.set_boolean("high-contrast", False)
+    s.set_boolean("high-contrast", high_contrast)
     Gio.Settings.sync()
 
-
-def parse_gtk_theme(colors, window_control, proxy):
+def parse_gtk_theme(colors, window_control, reset_gnome, reset_cinnamon):
     gnome_theme_file = os.path.join(dir, "gnome-shell-template.css")
     cinnamon_theme_file = os.path.join(dir, "cinnamon-template.css")
     gnome_shell_css = open(gnome_theme_file).read()
@@ -212,10 +131,10 @@ def parse_gtk_theme(colors, window_control, proxy):
     with open(os.path.join(gtksourceview_path, "rewaita.xml"), "w") as f:
         f.write(gedit_template_file.format(**colors))
 
-    if(all_prefs["window"]):
+    if(all_prefs["window_borders"]):
         colors["border-color"] = colors["accent-color"]
     else:
-        colors["border-color"] = 'transparent'
+        colors["border-color"] = colors["window-bg-color"]
 
     colors["overview-bg-color"] = colors["window-bg-color"] # overview_bg_color must be opaque
     if(all_prefs["transparency"]):
@@ -224,29 +143,24 @@ def parse_gtk_theme(colors, window_control, proxy):
             colors[color_to_replace] = f"rgba({rgb[0]}, {rgb[1]}, {rgb[2]}, 0.82)"
         gtk3_template_file += ".background:not(.nautilus-desktop):not(.desktopwindow) { opacity: 0.95; }"
 
-    if(all_prefs["light-text"]):
+    if(all_prefs["light_text"]):
         colors["search-fg-color"] = "white"
     else:
         colors["search-fg-color"] = colors["window-fg-color"]
 
-    if(all_prefs["accent-tabs"]):
+    if(all_prefs["accent_tabs"]):
         gnome_shell_css += accent_tab_css_gs
 
-    if(not all_prefs["dark-panel"] and not all_prefs["trans-panel"]):
+
+    if(all_prefs["modify_panel_background"]):
+        colors["panel-bg-color"] = all_prefs["panel_bg_color"]
+    else:
         colors["panel-bg-color"] = colors["window-bg-color"]
-        colors["panel-fg-color"] = colors["window-fg-color"]
+    colors["panel-fg-color"] = colors["window-fg-color"]
 
-    if(all_prefs["trans-panel"]):
-        colors["panel-bg-color"] = "transparent"
-        colors["panel-fg-color"] = "white"
-
-    if(all_prefs["dark-panel"]):
-        colors["panel-bg-color"] = "black"
-        colors["panel-fg-color"] = "white"
-
-    if(all_prefs["firefox-theme"]):
+    if(all_prefs["firefox_theme"]):
         firefox_theme_plugin.variables = colors
-        firefox_theme_plugin.window_controls = all_prefs["window-controls"]
+        firefox_theme_plugin.window_controls = all_prefs["window_controls"]
         firefox_theme_plugin.apply()
     else:
         firefox_theme_plugin.reset()
@@ -255,7 +169,7 @@ def parse_gtk_theme(colors, window_control, proxy):
                         "accent-color", "border-color", "red-1", "panel-bg-color", "panel-fg-color",
                         "panel-button-bg-color", "overview-bg-color", "search-fg-color", "accent-fg-color"]
 
-    if(all_prefs["modify-gtk3-theme"]):
+    if(all_prefs["modify_gtk3_theme"]):
         for color in colors.keys():
             gtk3_template_file = gtk3_template_file.replace(f"@{color}", colors[color])
 
@@ -264,7 +178,7 @@ def parse_gtk_theme(colors, window_control, proxy):
             with open(window_control_file, "r") as wcf:
                 gtk3_template_file += wcf.read()
 
-        if(all_prefs["sharp"]):
+        if(all_prefs["sharp_corners"]):
             gtk3_template_file += f"\n\n* {{border-radius: 0px;}}\n\n"
 
         gtk3_theme_file = os.path.join(GLib.getenv("HOME"), ".config", "gtk-3.0", "gtk.css")
@@ -275,7 +189,7 @@ def parse_gtk_theme(colors, window_control, proxy):
     colors["headerbar-bg-color"] = f"rgba({int((card_rgb[0] + window_fg_rgb[0]) / 2)}, {int((card_rgb[1] + window_fg_rgb[1]) / 2)}, {int((card_rgb[2] + window_fg_rgb[2]) / 2)}, 0.2)"
     colors["panel-button-bg-color"] = f"rgba({window_fg_rgb[0]}, {window_fg_rgb[1]}, {window_fg_rgb[2]}, 0.13)"
 
-    if(all_prefs["modify-gnome-shell"] and "GNOME" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
+    if(all_prefs["modify_gnome_shell"] and "GNOME" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
         # colors["card-bg-color"] = f"rgba({card_rgb[0]}, {card_rgb[1]}, {card_rgb[2]}, 0.6)"
         for item in items_to_replace:
             gnome_shell_css = gnome_shell_css.replace(f"@{item}", colors[item])
@@ -284,18 +198,18 @@ def parse_gtk_theme(colors, window_control, proxy):
         os.makedirs(gnome_shell_theme_dir, exist_ok=True)
         g_file = shutil.copyfile(gnome_theme_file, os.path.join(gnome_shell_theme_dir, "gnome-shell.css"))
 
-        if(all_prefs["sharp"]):
+        if(all_prefs["sharp_corners"]):
             gnome_shell_css += f"\n\n* {{border-radius: 0px !important;}}"
 
-        if(all_prefs["no-pills"]):
+        if(all_prefs["no_pills"]):
             gnome_shell_css += no_pill_css
 
         with open(g_file, "w") as f:
             f.write(gnome_shell_css)
 
-        reset_gnome_shell(proxy)
+        reset_gnome()
 
-    if(all_prefs["modify-cinnamon-shell"] and "Cinnamon" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
+    if(all_prefs["modify_cinnamon_shell"] and "Cinnamon" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
         cinnamon_theme_dir = os.path.join(GLib.getenv("HOME"), ".local", "share", "themes", "rewaita", "cinnamon")
         os.makedirs(cinnamon_theme_dir, exist_ok=True)
         c_file = shutil.copyfile(cinnamon_theme_file, os.path.join(cinnamon_theme_dir, "cinnamon.css"))
@@ -314,13 +228,13 @@ def parse_gtk_theme(colors, window_control, proxy):
             cinnamon_css = cinnamon_css.replace(f"@{item}-rgb", f"{r}, {g}, {b}")
             cinnamon_css = cinnamon_css.replace(f"@{item}", color)
 
-        if(all_prefs["sharp"]):
+        if(all_prefs["sharp_corners"]):
             cinnamon_css += f"\n\n* {{border-radius: 0px !important;}}"
 
         with open(c_file, "w") as f:
             f.write(cinnamon_css)
 
-        reset_cinnamon_shell(proxy)
+        reset_cinnamon()
 
 def clear_gtk_theme(folder):
     file_path = os.path.join(GLib.getenv("HOME"), ".config", folder, "gtk.css")
@@ -332,7 +246,7 @@ def clear_shell_theme(folder):
     if(os.path.exists(folder_path)):
         shutil.rmtree(folder_path)
 
-def set_to_default(proxy):
+def set_to_default(reset_gnome, reset_cinnamon):
     clear_gtk_theme("gtk-3.0")
     clear_gtk_theme("gtk-4.0")
     clear_shell_theme("gnome-shell")
@@ -342,37 +256,16 @@ def set_to_default(proxy):
     firefox_theme_plugin.reset()
 
     if("GNOME" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
-        reset_gnome_shell(proxy)
+        reset_gnome()
 
     if("Cinnamon" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
-        reset_cinnamon_shell(proxy)
+        reset_cinnamon()
 
 def open_toast(window, message):
     window.toast_overlay.dismiss_all()
     window.toast_overlay.add_toast(Adw.Toast(timeout=3, title=message))
     
-def confirm_delete(dialog, response, button, window):
-    if(response == "confirm"):
-        open_toast(window, button.theme + _(" Has Been Deleted"))
-        # Bear with me through this
-        button.get_parent().get_parent().remove(button.get_parent())
-        os.remove(button.path)
-
-def delete_theme(button, window):
-    dialog = Adw.AlertDialog()
-    button.theme = button.theme.replace('.css', '')
-    dialog.set_heading(_("Delete") + f" {button.theme}?")
-    dialog.set_body(_("Are you sure you want to delete that theme?\nThis cannot be undone."))
-    
-    dialog.add_response("cancel", _("Cancel"))
-    dialog.add_response("confirm", _("Delete"))
-    dialog.set_response_appearance("confirm", Adw.ResponseAppearance.DESTRUCTIVE)
-
-    dialog.connect("response", confirm_delete, button, window)
-    dialog.present(window)
-    
 def edit_items(action, _, button, window, stack):
-    window.delete_button.set_sensitive(button.has_css_class("success"))
     if(button.has_css_class("success")):
         button.remove_css_class("success")
         for flowbox in [window.light_flowbox, window.dark_flowbox]:
@@ -399,34 +292,6 @@ def edit_items(action, _, button, window, stack):
                 child.disconnect_by_func(child.func)
                 child.connect("clicked", window.custom_page.edit_theme, child.path, child.theme, child.theme_type, stack, button)
 
-def delete_items(action, _, button, window):
-    window.edit_button.set_sensitive(button.has_css_class("destructive-action"))
-    if(button.has_css_class("destructive-action")):
-        button.remove_css_class("destructive-action")
-        for flowbox in [window.light_flowbox, window.dark_flowbox]:
-            for theme in flowbox:
-                child = theme.get_first_child()
-                if(not child.has_css_class("delete-action")):
-                    child.set_sensitive(True)
-                    window.light_button.set_sensitive(True); window.dark_button.set_sensitive(True);
-                    continue
-                child.remove_css_class("delete-action"); child.remove_css_class("shake")
-                child.disconnect_by_func(delete_theme)
-                child.connect("clicked", window.on_theme_button_clicked, child.theme, child.theme_type)
-    else:
-        button.add_css_class("destructive-action")
-        for flowbox in [window.light_flowbox, window.dark_flowbox]:
-            for theme in flowbox:
-                child = theme.get_first_child()
-                if(child.has_css_class("active-scheme") or child.default):
-                    child.set_sensitive(False)
-                    window.light_button.set_sensitive(False); window.dark_button.set_sensitive(False);
-                    continue
-                child.add_css_class("delete-action")
-                child.add_css_class("shake")
-                child.disconnect_by_func(child.func)
-                child.connect("clicked", delete_theme, window)
-
 def add_new_theme_button(theme_file, flowbox, on_theme_button_clicked, theme_type):
     from .theme_page import load_colors_from_css, create_color_thumbnail_button
     
@@ -437,7 +302,7 @@ def add_new_theme_button(theme_file, flowbox, on_theme_button_clicked, theme_typ
 
     # Attributes
     new_button.func = on_theme_button_clicked
-    new_button.path = os.path.join(GLib.get_user_data_dir(), theme_type, new_name + ".css")
+    new_button.path = os.path.join(GLib.get_user_data_dir(), "themes", theme_type, new_name + ".css")
     new_button.theme_type = theme_type
     new_button.theme = new_name
     new_button.default = False

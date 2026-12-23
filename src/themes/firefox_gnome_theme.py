@@ -105,7 +105,7 @@ class FirefoxGnomeThemePlugin():
                     try:
                         if result.resolve().is_dir():
                             extra_css = ""
-                            if(prefs.get("sharp")):
+                            if(prefs.get("sharp_corners")):
                                 extra_css += "* { border-radius: 0px !important; }"
                             if(prefs.get("transparency")):
                                 extra_css += "* { opacity: 96% !important; }"
