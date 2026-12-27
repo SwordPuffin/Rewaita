@@ -44,6 +44,12 @@ options = [
         sharp_corners_css,
     ),
     (
+        "color_override",
+        _("Light/Dark Mode"),
+        _("Override system light/dark mode"),
+        "",
+    ),
+    (
         "accent_fg",
         _("Use Light Accent Foreground Color"),
         _("May work better for some themes or accents"),
@@ -81,6 +87,11 @@ options = [
     ),
 ]
 
+color_override_options = Gtk.StringList()
+color_override_options.append(_("Auto"))
+color_override_options.append(_("Always Light"))
+color_override_options.append(_("Always Dark"))
+
 accent_fg_options = Gtk.StringList()
 accent_fg_options.append(_("In Neither"))
 accent_fg_options.append(_("In Dark Mode"))
@@ -93,10 +104,11 @@ blur_options.append(_("Full window"))
 blur_options.append(_("Dialogs/popovers"))
 
 panel_options = Gtk.StringList()
-panel_options.append(_("Don't Change"))
+panel_options.append(_("Auto"))
 panel_options.append(_("Custom Color"))
 
 list_options = {
+    "color_override": color_override_options,
     "accent-fg": accent_fg_options,
     "blur": blur_options,
     "modify_panel_background": panel_options,

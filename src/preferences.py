@@ -32,6 +32,7 @@ class Preferences:
         "transparency": False,
         "window_borders": False,
         "sharp_corners": False,
+        "color_override": 0,
         "firefox_theme": False,
         "accent_fg": 0,
         "accent_tabs": False,

@@ -39,7 +39,7 @@ rewaita_sources = [
   'themes/css_templates.py',
   'widgets/custom_theme_page.py',
   'widgets/theme_page.py',
-  'widgets/theme_installer_dialog.py',
+  'widgets/theme_installer_page.py',
   'widgets/window_control_box.py',
   'widgets/pref_page.py',
   'widgets/loading_dialog.py',

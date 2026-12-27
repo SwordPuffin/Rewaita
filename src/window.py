@@ -27,13 +27,7 @@ from .theme_page import ThemePage
 from .pref_page import PrefPage
 from .preferences import Preferences
 from .window_control_box import WindowControlBox
-from .theme_installer_dialog import ThemeInstallerPage
-
-def read_color_scheme(settings):
-    try:
-        return settings.read_uint("org.freedesktop.appearance", "color-scheme")
-    except:
-        return 1
+from .theme_installer_page import ThemeInstallerPage
 
 if("GNOME" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
     bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
@@ -116,19 +110,20 @@ class RewaitaWindow(Adw.ApplicationWindow):
 
         self.portal = Xdp.Portal()
         self.settings = self.portal.get_settings()
-        self.pref = read_color_scheme(self.settings)
+        self.color_pref = self.read_color_scheme(self.settings)
 
         scroll_box = Gtk.ScrolledWindow(hexpand=True)
         self.main_box.append(scroll_box)
+
+
+        self.spinner = Gtk.Spinner(margin_start=8)
+        self.back_button = Gtk.Button(icon_name="pan-start-symbolic", visible=False)
+        self.back_button.connect("clicked", lambda d: self.switcher.get_stack().set_visible_child_name("theming"))
 
         self.controls = self.endbox.get_parent().get_last_child() # Gets the window controls
         self.theme_page = ThemePage(self)
         self.theme_page.append(WindowControlBox(self, self.window_controls))
         self.custom_page = CustomPage(self)
-
-        self.spinner = Gtk.Spinner(margin_start=8)
-        self.back_button = Gtk.Button(icon_name="pan-start-symbolic", visible=False)
-        self.back_button.connect("clicked", lambda d: self.switcher.get_stack().set_visible_child_name("theming"))
 
         header_box = Gtk.Box()
         header_box.append(self.back_button)
@@ -151,15 +146,28 @@ class RewaitaWindow(Adw.ApplicationWindow):
         edit.connect("activate", edit_items, self.edit_button, self, stack)
         self.add_action(edit)
 
+    def read_color_scheme(self, settings):
+        if(self.color_override == 1):
+            return 2
+        if(self.color_override == 2):
+            return 1
+
+        # Auto
+        try:
+            return settings.read_uint("org.freedesktop.appearance", "color-scheme")
+        except:
+            return 1
+
     def on_page_changed(self, stack, _):
+        self.back_button.set_visible(stack.get_visible_child_name() == "install")
         if(stack.get_visible_child_name() != "theming"):
             self.edit_button.set_visible(False)
         else:
             self.edit_button.set_visible(True)
 
     def on_theme_selected(self):
-        self.pref = read_color_scheme(self.settings)
-        if(self.pref == 1):
+        self.color_pref = self.read_color_scheme(self.settings)
+        if(self.color_pref == 1):
             theme_name = self.dark_theme
             theme_type = "dark"
         else:
@@ -174,7 +182,6 @@ class RewaitaWindow(Adw.ApplicationWindow):
         extras = self.window_control_css + extra_css_string
         if(theme_name == "default"):
             set_to_default(reset_gnome_shell, reset_cinnamon)
-            open_toast(self, _("Theme has been reset to default"))
             return
 
         theme_file = os.path.join(self.data_dir, "themes", theme_type, theme_name)
@@ -246,16 +253,9 @@ class RewaitaWindow(Adw.ApplicationWindow):
         self.on_theme_selected()
 
     def on_theme_button_clicked(self, button, theme_name, theme_type):
-        if(theme_type == "dark" and theme_name != "Default"):
-            self.dark_theme = theme_name
-        elif(theme_type == "light" and theme_name != "Default"):
-            self.light_theme = theme_name
-        elif(theme_type == "dark" and theme_name == "Default"):
-            self.dark_theme = "default"
-        elif(theme_type == "light" and theme_name == "Default"):
-            self.light_theme = "default"
+        setattr(self, f"{theme_type}_theme", theme_name)
 
-        if(theme_type == "light" and self.pref in [0, 2] or theme_type == "dark" and self.pref == 1):
+        if(theme_type == "light" and self.color_pref in [0, 2] or theme_type == "dark" and self.color_pref == 1):
             self.on_theme_selected()
         else:
             self.save_prefs()
@@ -272,8 +272,15 @@ class RewaitaWindow(Adw.ApplicationWindow):
 
         if(not button):
             return
+
         if(button.get_icon_name() != "reload-symbolic"):
             button.add_css_class("active-scheme")
+            reset_button = getattr(self, f"{theme_type}_button")
+            reset_button.remove_css_class("suggested-action")
+            reset_button.set_sensitive(True)
+        else:
+            button.add_css_class("suggested-action")
+            button.set_sensitive(False)
 
     def save_prefs(self):
         prefs = Preferences()

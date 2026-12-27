@@ -164,9 +164,6 @@ def open_wallpaper_dialog(button, window, run_function):
     wallpaper_dialog = WallpaperDialog(window, run_function)
     wallpaper_dialog.present(window)
 
-def open_install_page(button, switcher):
-    switcher.get_stack().set_visible_child_name("install")
-
 class ThemePage(Gtk.Box):
     def __init__(self, parent):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -180,7 +177,7 @@ class ThemePage(Gtk.Box):
 
         group = Adw.PreferencesGroup()
         installer_row = make_action_row(_("Get New Themes"), _("Browse and install community themes"),"folder-download-symbolic")
-        installer_row.connect("activated", open_install_page, parent.switcher)
+        installer_row.connect("activated", lambda d: parent.switcher.get_stack().set_visible_child_name("install"))
         theme_row = make_action_row(_("Generate Theme From Image"), _("Create a theme from a picture's colors"), "folder-pictures-symbolic")
         theme_row.connect("activated", open_wallpaper_dialog, parent, "make_new_theme")
         tint_row = make_action_row(_("Palette Swap Wallpaper"), _("Recolor a wallpaper to match your theme"), "insert-image-symbolic")
@@ -216,26 +213,25 @@ class ThemePage(Gtk.Box):
 
             reset_button = Gtk.Button(icon_name="reload-symbolic", tooltip_text=_("Reset to default"))
             reset_button.add_css_class("circular")
-            reset_button.connect("clicked", parent.on_theme_button_clicked, "Default", theme_type)
+            reset_button.connect("clicked", parent.on_theme_button_clicked, "default", theme_type)
 
-            if(theme_type == "light"):
-                parent.light_flowbox = Gtk.FlowBox(column_spacing=12, row_spacing=12, max_children_per_line=3, homogeneous=True, margin_start=12, margin_end=12, selection_mode=Gtk.SelectionMode.NONE)
-                flowbox = parent.light_flowbox
-                parent.light_button = reset_button
-            else:
-                parent.dark_flowbox = Gtk.FlowBox(column_spacing=12, row_spacing=12, max_children_per_line=3, homogeneous=True, margin_start=12, margin_end=12, selection_mode=Gtk.SelectionMode.NONE)
-                flowbox = parent.dark_flowbox
-                parent.dark_button = reset_button
+            flowbox = Gtk.FlowBox(column_spacing=12, row_spacing=12, max_children_per_line=3, homogeneous=True, margin_start=12, margin_end=12, selection_mode=Gtk.SelectionMode.NONE)
+            setattr(parent, f"{theme_type}_flowbox", flowbox)
+            setattr(parent, f"{theme_type}_button", reset_button)
+
+            if(getattr(parent, f"{theme_type}_theme") == "default"):
+                reset_button.add_css_class("suggested-action")
+                reset_button.set_sensitive(False)
 
             toggle_button = Gtk.ToggleButton(active=True, tooltip_text=_("Show More"), icon_name="pan-down-symbolic")
             toggle_button.add_css_class("flat")
             toggle_button.add_css_class("circular")
 
-            titleadd_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, spacing=25)
+            title_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, spacing=25)
             title = Gtk.Label(label=_(theme_type.capitalize()))
             title.add_css_class("title-2")
-            titleadd_box.append(title); titleadd_box.append(reset_button); titleadd_box.append(toggle_button)
-            self.append(titleadd_box)
+            title_box.append(title); title_box.append(reset_button); title_box.append(toggle_button)
+            self.append(title_box)
 
             revealer = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN, transition_duration=200)
             revealer.set_reveal_child(True)
@@ -261,15 +257,11 @@ class ThemePage(Gtk.Box):
                     continue
 
                 colors = load_colors_from_css(file_path)
-                btn = create_color_thumbnail_button(colors, theme.replace(".css", ""), flowbox.snippet)
+                btn = create_color_thumbnail_button(colors, theme.replace(".css", ""), snippet)
                 btn.connect("clicked", parent.on_theme_button_clicked, theme, theme_type)
 
-                if(theme == parent.dark_theme and theme_type == "dark" or theme == parent.light_theme and theme_type == "light"):
+                if(theme == getattr(parent, f"{theme_type}_theme")):
                     btn.add_css_class("active-scheme")
-                if(os.path.islink(file_path)):
-                    btn.default = True
-                else:
-                    btn.default = False
 
                 # Attributes
                 btn.path = file_path
