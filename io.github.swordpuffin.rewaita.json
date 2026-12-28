@@ -75,7 +75,7 @@
                     "type": "git",
                     "url": "https://github.com/flatpak/libportal.git",
                     "tag": "0.11.0",
-                    "commit": "e2e2b9545ed9464b00d5a5fd77d49d687ae4edbc",
+                    "commit": "dbeb2ba5bdb0ef369980a29070be5d9ccb71eaaa",
                     "x-checker-data": {
                         "type": "git",
                         "tag-pattern": "^([\\d.]+)$"
