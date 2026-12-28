@@ -109,13 +109,13 @@ def load_themes():
         if(not any(build_index(files).values())):
             raise ValueError("Release contains no themes")
     except Exception as err:
-        print(f"Failed loading themes from GitHub: {err}")
+        print(f"Failed loading themes from server: {err}")
         try:
             with open(BACKUP_PATH, "rb") as f:
                 return extract_css(f.read())
         except Exception as backup_err:
             print(f"Failed loading theme backup: {backup_err}")
-            raise err   # show the original network error
+            raise err   # shows the network error
     save_backup(data)
     return files
 

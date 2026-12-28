@@ -11,7 +11,7 @@
     <p>Features:</p>
     <ul>
       <li>Modify application window controls</li>
-      <li>Make/edit custom themes</li>
+      <li>Make/edit/download custom themes</li>
       <li>Palette swap/tint wallpapers</li>
       <li>Add effects like transparency, window borders, or sharp corners</li>
     </ul>
@@ -75,6 +75,19 @@
   </screenshots>
 
   <releases>
+    <release version="1.1.9" date="2026-12-28">
+      <url type="details">https://github.com/SwordPuffin/Rewaita/releases/tag/v1.1.9</url>
+        <description translate="no">
+          <p>Rewaita v1.1.9</p>
+          <ul>
+            <li>Added a community theme store with ~1,000 new themes</li>
+            <li>Now supports theming for the Zen browser</li>
+            <li>New preferences for overriding the system light/dark mode and changing the panel background on GNOME/Cinnamon</li>
+            <li>Added Ukrainian translations (credit to @Dymkom)</li>
+            <li>UI improvements + bug fixes</li>
+          </ul>
+      </description>
+    </release>
     <release version="1.1.8c" date="2026-11-24">
       <url type="details">https://github.com/SwordPuffin/Rewaita/releases/tag/v1.1.8c</url>
         <description translate="no">

@@ -300,11 +300,13 @@ DEFAULT_TEMPLATE = """
   --button-hover-bgcolor: var(--headerbar-bg-color);
   --button-primary-bgcolor: var(--accent-color);
   --button-primary-color: var(--accent-fg-color);
+  --zen-main-browser-background: var(--window-bg-color) !important;
+  --zen-main-browser-background-toolbar: var(--window-bg-color) !important;
 }}
 
 :where(*:not(.footer-button, .footer-button *, .text-link,
       .titlebar-button *, separator, input[type="checkbox"],
-      menuseparator, toolbarseparator, .urlbarView-url, [disabled])) {{
+      menuseparator, toolbarseparator, .zen-settings-button-primary, .urlbarView-url, [disabled])) {{
     color: var(--window-fg-color) !important;
 }}
 
@@ -344,6 +346,10 @@ moz-message-bar {{
   color: var(--window-fg-color) !important;
 }}
 
+#zen-appcontent-wrapper {{
+    background-color: var(--headerbar-bg-color) !important;
+}}
+
 #titlebar,
 .titlebar-spacer {{
   background-color: transparent !important;
@@ -370,10 +376,71 @@ moz-message-bar {{
   border-color: var(--card-bg-color) !important;
 }}
 
-#TabsToolbar,
-.tabbrowser-arrowscrollbox,
-#tabbrowser-arrowscrollbox {{
-  background-color: var(--window-bg-color) !important;
+:root:not(:has(#zen-tabbox-wrapper)) {{
+  #TabsToolbar,
+  .tabbrowser-arrowscrollbox,
+  #tabbrowser-arrowscrollbox {{
+    background-color: var(--window-bg-color) !important;
+  }}
+}}
+
+:root:has(#zen-tabbox-wrapper) {{
+  #TabsToolbar,
+  .tabbrowser-arrowscrollbox,
+  #tabbrowser-arrowscrollbox {{
+    background-color: var(--headerbar-bg-color) !important;
+  }}
+}}
+
+#zenThemeMarketplaceExport,
+#zenThemeMarketplaceImport,
+#zenThemeMarketplaceCheckForUpdates {{
+    background-color: var(--card-bg-color) !important;
+}}
+
+@-moz-document regexp("chrome://.*settings.*") {{
+  :root {{
+    --zen-settings-background: var(--window-bg-color) !important;
+    --zen-settings-sidebar-background: var(--headerbar-bg-color) !important;
+    --zen-settings-sidebar-translucent-background: transparent !important;
+    --zen-settings-card-background: var(--headerbar-bg-color) !important;
+    --zen-settings-sticky-background: var(--card-bg-color) !important;
+
+    --zen-settings-button-background: var(--headerbar-bg-color) !important;
+    --zen-settings-button-background-hover: var(--headerbar-bg-color) !important;
+    --zen-settings-hover-background: var(--card-bg-color) !important;
+
+    --zen-settings-text-color: var(--window-fg-color) !important;
+    --zen-settings-subtitle-color: var(--window-fg-color) !important;
+    --zen-settings-muted-color: var(--window-fg-color) !important;
+    --zen-settings-separator-color: var(--card-bg-color) !important;
+    --zen-settings-sidebar-border-color: var(--card-bg-color) !important;
+
+    --toggle-background-color: var(--accent-color) !important;
+    --toggle-background-color-pressed: var(--accent-color) !important;
+    --toggle-dot-background-color: var(--window-fg-color) !important;
+    --toggle-dot-background-color-on-pressed: var(--accent-color) !important;
+  }}
+
+  .zen-settings-button-primary {{
+    background: var(--accent-color) !important;
+    color: var(--accent-fg-color) !important;
+  }}
+
+  menulist {{
+    background-color: var(--card-bg-color) !important;
+    color: var(--window-fg-color) !important;
+  }}
+}}
+
+#zen-browser-background::before,
+#zen-browser-background::after,
+#navigator-toolbox .zen-toolbar-background,
+#navigator-toolbox .zen-toolbar-background::before,
+#navigator-toolbox .zen-toolbar-background::after {{
+  background: var(--headerbar-bg-color) !important;
+  border: none !important;
+  outline: none !important;
 }}
 
 .tabbrowser-tab .tab-background {{

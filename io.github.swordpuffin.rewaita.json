@@ -22,6 +22,8 @@
         "--filesystem=~/.mozilla/firefox",
         "--filesystem=~/.librewolf",
         "--filesystem=~/.waterfox",
+        "--filesystem=~/.zen",
+	"--filesystem=~/.var/app/app.zen_browser.zen/.zen",
         "--filesystem=~/.var/app/org.mozilla.firefox/.mozilla/firefox",
     	"--filesystem=~/.var/app/org.mozilla.firefox/config/mozilla/firefox",
         "--filesystem=~/.var/app/io.gitlab.librewolf-community/.librewolf",

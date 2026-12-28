@@ -34,6 +34,8 @@ config_paths = [
     "~/.mozilla/firefox",
     "~/.librewolf",
     "~/.waterfox",
+    "~/.zen",
+    "~/.var/app/app.zen_browser.zen/.zen",
     "~/.var/app/org.mozilla.firefox/.mozilla/firefox",
     "~/.var/app/org.mozilla.firefox/config/mozilla/firefox",
     "~/.var/app/io.gitlab.librewolf-community/.librewolf",

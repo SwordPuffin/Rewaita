@@ -124,7 +124,6 @@
 @define-color content-view-bg @view-bg-color;
 @define-color text-view-bg shade(@view-bg-color,0.94);
 
-
 /* Windows */
 * {
   color: @theme-fg-color;

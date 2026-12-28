@@ -151,7 +151,6 @@ def parse_gtk_theme(colors, window_control, reset_gnome, reset_cinnamon):
     if(all_prefs["accent_tabs"]):
         gnome_shell_css += accent_tab_css_gs
 
-
     if(all_prefs["modify_panel_background"]):
         colors["panel-bg-color"] = all_prefs["panel_bg_color"]
     else:
@@ -190,7 +189,6 @@ def parse_gtk_theme(colors, window_control, reset_gnome, reset_cinnamon):
     colors["panel-button-bg-color"] = f"rgba({window_fg_rgb[0]}, {window_fg_rgb[1]}, {window_fg_rgb[2]}, 0.13)"
 
     if(all_prefs["modify_gnome_shell"] and "GNOME" in (GLib.getenv("XDG_CURRENT_DESKTOP") or "")):
-        # colors["card-bg-color"] = f"rgba({card_rgb[0]}, {card_rgb[1]}, {card_rgb[2]}, 0.6)"
         for item in items_to_replace:
             gnome_shell_css = gnome_shell_css.replace(f"@{item}", colors[item])
 

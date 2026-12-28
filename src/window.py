@@ -192,8 +192,6 @@ class RewaitaWindow(Adw.ApplicationWindow):
         except FileNotFoundError:
             print("Theme not found")
             return
-        
-        open_toast(self, _("Active Theme Set To: ") + theme_name.replace(".css", ""))
     
         color_pattern = r'--([a-z0-9-]+)\s*:\s*(#[a-fA-F0-9]+|[a-z0-9_-]+(?:\([^)]*\))?)\s*;'
         references = defaultdict(list)
@@ -257,6 +255,7 @@ class RewaitaWindow(Adw.ApplicationWindow):
 
         if(theme_type == "light" and self.color_pref in [0, 2] or theme_type == "dark" and self.color_pref == 1):
             self.on_theme_selected()
+            open_toast(self, _("Active Theme Set To: ") + theme_name.replace(".css", ""))
         else:
             self.save_prefs()
             open_toast(self, (_(f"{theme_type.capitalize()} Theme Set To: " + theme_name.replace('.css', ''))))
