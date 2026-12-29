@@ -1044,13 +1044,10 @@ scrollbar thumb:hover {{
 /* ========================================================================
    13. DOWNLOADS PANEL, LIBRARY, TREES
    ======================================================================== */
-#downloadsPanel,
 #downloadsListBox,
 #downloadsFooter,
 richlistbox,
-richlistitem,
-.downloadMainArea,
-.downloadDetails {{
+richlistitem {{
   background-color: var(--window-bg-color) !important;
   color: var(--window-fg-color) !important;
 }}
@@ -1058,6 +1055,20 @@ richlistitem,
 richlistitem[selected],
 richlistitem:hover {{
   background-color: var(--card-bg-color) !important;
+}}
+
+.downloadMainArea,
+.downloadDetails {{
+  background-color: transparent !important;
+}}
+
+#downloadsPanel .downloadButton {{
+  background-color: transparent !important;
+  border: none !important;
+}}
+
+#downloadsPanel .downloadButton:hover {{
+  background-color: color-mix(in srgb, var(--window-fg-color) 12%, transparent) !important;
 }}
 
 #placesToolbar,
@@ -1223,8 +1234,7 @@ FFG_TEMPLATE = """
 	}}
 }}
 
-.menupopup-arrowscrollbox,
-panel > * {{
+.menupopup-arrowscrollbox {{
 	background-color: var(--gnome-window-background) !important;
 }}
 

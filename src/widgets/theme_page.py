@@ -21,6 +21,7 @@ import gi, os, shutil, re
 from gi.repository import Gtk, Adw, Gdk, Gio, GLib, Pango
 from fortune import fortune
 from .wallpaper_dialog import WallpaperDialog
+from .utils import add_new_theme_button
 
 def flowbox_sort_func(child1: Gtk.FlowBoxChild, child2: Gtk.FlowBoxChild, _):
     button1 = child1.get_first_child()
@@ -250,26 +251,12 @@ class ThemePage(Gtk.Box):
                 parent.dark_revealer = revealer
 
             flowbox.snippet = snippet
-            for theme in sorted(parent.themes[theme_type]):
+            active_theme = getattr(parent, f"{theme_type}_theme")
+            for theme in parent.themes[theme_type]:
                 file_path = os.path.join(parent.data_dir, "themes", theme_type, theme)
-
                 if(not os.path.exists(file_path)):
                     continue
-
-                colors = load_colors_from_css(file_path)
-                btn = create_color_thumbnail_button(colors, theme.replace(".css", ""), snippet)
-                btn.connect("clicked", parent.on_theme_button_clicked, theme, theme_type)
-
-                if(theme == getattr(parent, f"{theme_type}_theme")):
-                    btn.add_css_class("active-scheme")
-
-                # Attributes
-                btn.path = file_path
-                btn.func = parent.on_theme_button_clicked
-                btn.theme = theme
-                btn.theme_type = theme_type
-
-                flowbox.append(btn)
+                add_new_theme_button(file_path, flowbox, parent.on_theme_button_clicked, theme_type, theme == active_theme)
 
             flowbox.set_sort_func(flowbox_sort_func, None)
             revealer.set_child(Adw.Clamp(maximum_size=900, child=flowbox))

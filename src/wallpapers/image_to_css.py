@@ -290,7 +290,7 @@ def render_css(colors, accents):
 
 def make_new_theme(parent, image_path, output, light):
     folder = "light" if light else "dark"
-    theme_file = os.path.join(GLib.get_user_data_dir(), folder, output + ".css")
+    theme_file = os.path.join(GLib.get_user_data_dir(), "themes", folder, output + ".css")
     
     def do_create_theme():
         colors, accents = build_theme(image_path, force_mode=light)

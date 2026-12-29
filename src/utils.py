@@ -268,7 +268,7 @@ def edit_items(action, _, button, window, stack):
         button.remove_css_class("success")
         for flowbox in [window.light_flowbox, window.dark_flowbox]:
             for theme in flowbox:
-                child = theme.get_first_child()
+                child = theme.get_first_child().get_first_child()
                 if(not child.has_css_class("success")):
                     child.set_sensitive(True)
                     window.light_button.set_sensitive(True); window.dark_button.set_sensitive(True);
@@ -280,7 +280,7 @@ def edit_items(action, _, button, window, stack):
         button.add_css_class("success")
         for flowbox in [window.light_flowbox, window.dark_flowbox]:
             for theme in flowbox:
-                child = theme.get_first_child()
+                child = theme.get_first_child().get_first_child()
                 if(child.has_css_class("active-scheme")):
                     child.set_sensitive(False)
                     window.light_button.set_sensitive(False); window.dark_button.set_sensitive(False);
@@ -290,20 +290,35 @@ def edit_items(action, _, button, window, stack):
                 child.disconnect_by_func(child.func)
                 child.connect("clicked", window.custom_page.edit_theme, child.path, child.theme, child.theme_type, stack, button)
 
-def add_new_theme_button(theme_file, flowbox, on_theme_button_clicked, theme_type):
+def make_deletable_card(button, flowbox, path):
+    card = Gtk.Overlay(child=button)
+    card.theme = button.theme
+
+    def on_trash_clicked(trash):
+        if(os.path.exists(path)):
+            os.remove(path)
+        flowbox.remove(card)
+
+    trash = Gtk.Button(icon_name="user-trash-symbolic", margin_end=8, margin_bottom=8, halign=Gtk.Align.END, valign=Gtk.Align.END)
+    trash.set_css_classes(["circular", "destructive-action"])
+    trash.connect("clicked", on_trash_clicked)
+    button.delete_button = trash
+    card.add_overlay(trash)
+    return card
+
+def add_new_theme_button(theme_file, flowbox, on_theme_button_clicked, theme_type, active_theme=False):
     from .theme_page import load_colors_from_css, create_color_thumbnail_button
     
     colors = load_colors_from_css(theme_file)
-    new_name = os.path.basename(theme_file).replace(".css", "")
-    new_button = create_color_thumbnail_button(colors, new_name, flowbox.snippet)
-    new_button.connect("clicked", on_theme_button_clicked, new_name + ".css", theme_type)
+    new_name = os.path.basename(theme_file)
+    new_button = create_color_thumbnail_button(colors, os.path.splitext(new_name)[0], flowbox.snippet)
+    new_button.connect("clicked", on_theme_button_clicked, new_name, theme_type)
 
     # Attributes
     new_button.func = on_theme_button_clicked
-    new_button.path = os.path.join(GLib.get_user_data_dir(), "themes", theme_type, new_name + ".css")
+    new_button.path = os.path.join(GLib.get_user_data_dir(), "themes", theme_type, new_name)
     new_button.theme_type = theme_type
     new_button.theme = new_name
-    new_button.default = False
 
     already_exists = False
     for existing in flowbox:
@@ -311,8 +326,12 @@ def add_new_theme_button(theme_file, flowbox, on_theme_button_clicked, theme_typ
             already_exists = True
 
     if(not already_exists):
-        flowbox.insert(new_button, -1)
+        flowbox.insert(make_deletable_card(new_button, flowbox, theme_file), -1)
         flowbox.invalidate_sort()
+
+    if(active_theme):
+        new_button.add_css_class("active-scheme")
+        new_button.delete_button.set_sensitive(False)
 
 def run_loading_task(parent, task_function, on_success=None):
     spinner = LoadingDialog()

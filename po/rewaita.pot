@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: rewaita\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 01:01+0000\n"
+"POT-Creation-Date: 2026-12-28 00:00+0000\n"
 "PO-Revision-Date: 2026-12-04 10:47+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -89,30 +89,20 @@ msgstr ""
 msgid "See v1.1.0"
 msgstr ""
 
-#: src/main.py:180
+#: src/image_modifier.py:128
+msgid "Please select a theme first"
+msgstr ""
+
+#: src/image_to_css.py:309
+#: src/widgets/custom_theme_page.py:176
+msgid " Has Been Saved"
+msgstr ""
+
+#: src/main.py:165
 msgid "translator-credits"
 msgstr ""
 
-#: src/utils.py:338
-msgid " Has Been Deleted"
-msgstr ""
-
-#: src/utils.py:346
-#: src/utils.py:350
-msgid "Delete"
-msgstr ""
-
-#: src/utils.py:347
-msgid ""
-"Are you sure you want to delete that theme?\n"
-"This cannot be undone."
-msgstr ""
-
-#: src/utils.py:349
-msgid "Cancel"
-msgstr ""
-
-#: src/widgets/accent_box.py:77
+#: src/widgets/accent_box.py:42
 msgid "Accent Colors"
 msgstr ""
 
@@ -141,22 +131,22 @@ msgid "Named Colors"
 msgstr ""
 
 #: src/widgets/custom_theme_page.py:85
-#: src/widgets/wallpaper_dialog.py:55
+#: src/widgets/wallpaper_dialog.py:46
 msgid "Name (required)"
 msgstr ""
 
 #: src/widgets/custom_theme_page.py:90
-#: src/widgets/wallpaper_dialog.py:58
+#: src/widgets/wallpaper_dialog.py:51
 msgid "Light"
 msgstr ""
 
 #: src/widgets/custom_theme_page.py:91
-#: src/widgets/wallpaper_dialog.py:59
+#: src/widgets/wallpaper_dialog.py:52
 msgid "Dark"
 msgstr ""
 
 #: src/widgets/custom_theme_page.py:99
-#: src/widgets/wallpaper_dialog.py:101
+#: src/widgets/wallpaper_dialog.py:85
 msgid "Save Folder"
 msgstr ""
 
@@ -168,121 +158,145 @@ msgstr ""
 msgid "/* Enter any extra CSS here */"
 msgstr ""
 
-#: src/widgets/custom_theme_page.py:176
-#: src/image_to_css.py:309
-msgid " Has Been Saved"
-msgstr ""
-
-#: src/widgets/extra_options_box.py:28
+#: src/widgets/extra_options_box.py:30
 msgid "Transparency"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:29
+#: src/widgets/extra_options_box.py:31
 msgid "Adds a transparency effect to all window backdrops"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:34
+#: src/widgets/extra_options_box.py:36
 msgid "Window Borders"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:35
+#: src/widgets/extra_options_box.py:37
 msgid "Draws an accented border around the window"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:40
+#: src/widgets/extra_options_box.py:42
 msgid "Sharp Corners"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:41
+#: src/widgets/extra_options_box.py:43
 msgid "Gives all elements square borders"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:46
+#: src/widgets/extra_options_box.py:48
+msgid "Light/Dark Mode"
+msgstr ""
+
+#: src/widgets/extra_options_box.py:49
+msgid "Override system light/dark mode"
+msgstr ""
+
+#: src/widgets/extra_options_box.py:54
 msgid "Use Light Accent Foreground Color"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:47
+#: src/widgets/extra_options_box.py:55
 msgid "May work better for some themes or accents"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:52
+#: src/widgets/extra_options_box.py:60
 msgid "Use Accent Color for Selected Tabs"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:53
+#: src/widgets/extra_options_box.py:61
 msgid "Only applies to GTK4 application and GNOME Shell"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:58
+#: src/widgets/extra_options_box.py:66
 msgid "Application Blur"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:59
+#: src/widgets/extra_options_box.py:67
 msgid "Only works on GTK-4.24.1 or newer applications"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:64
+#: src/widgets/extra_options_box.py:72
 msgid "Force Light Text in Overview"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:65
+#: src/widgets/extra_options_box.py:73
 msgid "Might be useful for Blur my Shell users"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:70
-msgid "Keep Top Panel Dark"
+#: src/widgets/extra_options_box.py:78
+msgid "Top Panel Background"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:71
-msgid "The bar will stay dark regardless of theme"
+#: src/widgets/extra_options_box.py:79
+msgid "Choose a custom background color for the top panel"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:76
-msgid "Transparent Top Panel"
-msgstr ""
-
-#: src/widgets/extra_options_box.py:77
-msgid "Makes the Top Panel Background Transparent"
-msgstr ""
-
-#: src/widgets/extra_options_box.py:82
+#: src/widgets/extra_options_box.py:84
 msgid "Reduce Rounding on Pill Buttons"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:83
+#: src/widgets/extra_options_box.py:85
 msgid "Smoothens all pill button on the top panel"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:102
+#: src/widgets/extra_options_box.py:91
+#: src/widgets/extra_options_box.py:107
+msgid "Auto"
+msgstr ""
+
+#: src/widgets/extra_options_box.py:92
+msgid "Always Light"
+msgstr ""
+
+#: src/widgets/extra_options_box.py:93
+msgid "Always Dark"
+msgstr ""
+
+#: src/widgets/extra_options_box.py:96
 msgid "In Neither"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:103
+#: src/widgets/extra_options_box.py:97
 msgid "In Dark Mode"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:104
+#: src/widgets/extra_options_box.py:98
 msgid "In Light Mode"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:105
+#: src/widgets/extra_options_box.py:99
 msgid "In Both"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:108
+#: src/widgets/extra_options_box.py:102
 msgid "No Blur"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:109
+#: src/widgets/extra_options_box.py:103
 msgid "Full window"
 msgstr ""
 
-#: src/widgets/extra_options_box.py:110
+#: src/widgets/extra_options_box.py:104
 msgid "Dialogs/popovers"
+msgstr ""
+
+#: src/widgets/extra_options_box.py:108
+msgid "Custom Color"
 msgstr ""
 
 #: src/widgets/extra_options_box.py:125
 msgid "Extra Options"
+msgstr ""
+
+#: src/widgets/extra_options_box.py:168
+msgid "Panel Background Color"
+msgstr ""
+
+#: src/widgets/extra_options_box.py:172
+msgid "Panel Color"
+msgstr ""
+
+#: src/widgets/extra_options_box.py:172
+msgid "Lower the opacity for a transparent panel"
 msgstr ""
 
 #: src/widgets/loading_dialog.py:31
@@ -333,92 +347,136 @@ msgstr ""
 msgid "For users who swap between light/dark mode"
 msgstr ""
 
-#: src/widgets/theme_page.py:172
-msgid "Wiki"
+#: src/widgets/theme_installer_page.py:146
+msgid "Search"
 msgstr ""
 
-#: src/widgets/theme_page.py:176
-msgid "Tint Wallpaper"
+#: src/widgets/theme_installer_page.py:156
+msgid "Couldn't Load Themes"
+msgstr ""
+
+#: src/widgets/theme_installer_page.py:158
+msgid "Try Again"
+msgstr ""
+
+#: src/widgets/theme_installer_page.py:186
+msgid "No Themes Found"
+msgstr ""
+
+#: src/widgets/theme_installer_page.py:187
+msgid "Try Something Else"
+msgstr ""
+
+#: src/widgets/theme_installer_page.py:262
+msgid "No themes could be loaded"
 msgstr ""
 
 #: src/widgets/theme_page.py:180
+msgid "Get New Themes"
+msgstr ""
+
+#: src/widgets/theme_page.py:180
+msgid "Browse and install community themes"
+msgstr ""
+
+#: src/widgets/theme_page.py:182
 msgid "Generate Theme From Image"
 msgstr ""
 
-#: src/widgets/theme_page.py:194
+#: src/widgets/theme_page.py:182
+msgid "Create a theme from a picture's colors"
+msgstr ""
+
+#: src/widgets/theme_page.py:184
+msgid "Palette Swap Wallpaper"
+msgstr ""
+
+#: src/widgets/theme_page.py:184
+msgid "Recolor a wallpaper to match your theme"
+msgstr ""
+
+#: src/widgets/theme_page.py:186
+msgid "Wiki"
+msgstr ""
+
+#: src/widgets/theme_page.py:186
+msgid "Guides and documentation"
+msgstr ""
+
+#: src/widgets/theme_page.py:215
 msgid "Reset to default"
 msgstr ""
 
-#: src/widgets/theme_page.py:207
+#: src/widgets/theme_page.py:227
 msgid "Show More"
 msgstr ""
 
-#: src/widgets/wallpaper_dialog.py:37
-msgid "Open File"
+#: src/widgets/wallpaper_dialog.py:55
+msgid "Type"
 msgstr ""
 
-#: src/widgets/wallpaper_dialog.py:116
+#: src/widgets/wallpaper_dialog.py:61
+msgid "Open File…"
+msgstr ""
+
+#: src/widgets/wallpaper_dialog.py:66
 msgid "Drop Image Here"
 msgstr ""
 
-#: src/widgets/window_control_box.py:52
-msgid "Window Controls"
-msgstr ""
-
-#: src/widgets/window_control_box.py:24
-msgid "Default"
-msgstr ""
-
-#: src/widgets/window_control_box.py:25
-msgid "Colored"
-msgstr ""
-
-#: src/widgets/window_control_box.py:26
-msgid "MacOS"
+#: src/widgets/wallpaper_dialog.py:106
+msgid "Image files"
 msgstr ""
 
 #: src/widgets/window_control_box.py:27
-msgid "Breeze"
+msgid "Default"
 msgstr ""
 
 #: src/widgets/window_control_box.py:28
-msgid "Hidden"
+msgid "Colored"
 msgstr ""
 
 #: src/widgets/window_control_box.py:29
+msgid "MacOS"
+msgstr ""
+
+#: src/widgets/window_control_box.py:30
+msgid "Breeze"
+msgstr ""
+
+#: src/widgets/window_control_box.py:31
+msgid "Hidden"
+msgstr ""
+
+#: src/widgets/window_control_box.py:32
 msgid "Mint"
 msgstr ""
 
-#: src/window.py:129
+#: src/widgets/window_control_box.py:98
+msgid "Window Controls"
+msgstr ""
+
+#: src/window.py:136
 msgid "Theming"
 msgstr ""
 
-#: src/window.py:130
+#: src/window.py:137
 msgid "Custom"
 msgstr ""
 
-#: src/window.py:131
+#: src/window.py:138
 msgid "Fine Tune"
 msgstr ""
 
-#: src/window.py:170
-msgid "Theme has been reset to default"
-msgstr ""
-
-#: src/window.py:182
+#: src/window.py:259
 msgid "Active Theme Set To: "
 msgstr ""
 
-#: src/window.py:255
+#: src/window.py:262
 msgid "Light Theme Set To: "
 msgstr ""
 
-#: src/window.py:255
+#: src/window.py:262
 msgid "Dark Theme Set To: "
-msgstr ""
-
-#: src/image_modifier.py:128
-msgid "Please select a theme first"
 msgstr ""
 
 #: src/window.ui:19

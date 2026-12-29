@@ -135,7 +135,8 @@ def make_new_image(parent, file_path):
         dialog.present(parent)
         return
 
-    palette_vals = list(load_colors_from_css(os.path.join(parent.data_dir, theme_type[parent.pref], theme)).values())
+    theme_file_path = os.path.join(parent.data_dir, "themes", theme_type[parent.pref], theme)
+    palette_vals = list(load_colors_from_css(theme_file_path).values())
     palette_vals = [c for c in palette_vals if not c.startswith('@')]
             
     def do_remap_and_set_wallpaper():

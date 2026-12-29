@@ -47,11 +47,16 @@ class Preferences:
     def __init__(self):
         self.pref_dir = GLib.get_user_data_dir()
         self.pref_file = os.path.join(self.pref_dir, "prefs.json")
-        self.make_file()
+        if(not os.path.exists(self.pref_file)):
+            self.make_file()
+
+    def write(self, data):
+        os.makedirs(self.pref_dir, exist_ok=True)
+        with open(self.pref_file, "w") as f:
+            json.dump(data, f, indent=4)
 
     def make_file(self):
-        if(not os.path.exists(self.pref_file)):
-            self.save(self.DEFAULTS)
+        self.write(self.DEFAULTS)
 
     def get(self, key):
         try:
@@ -67,18 +72,16 @@ class Preferences:
             with open(self.pref_file, "r") as f:
                 prefs = json.load(f)
         except:
-            prefs = dict(self.DEFAULTS)
+            prefs = self.DEFAULTS
 
         prefs[key] = value
-        self.save(prefs)
+        self.write(prefs)
 
     def save(self, win):
         data = dict()
         for pref in self.DEFAULTS.keys():
             data[pref] = getattr(win, pref)
-        os.makedirs(self.pref_dir, exist_ok=True)
-        with open(self.pref_file, "w") as f:
-            json.dump(data, f, indent=4)
+        self.write(data)
 
     def get_all(self):
         try:

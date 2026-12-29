@@ -191,6 +191,7 @@ class RewaitaWindow(Adw.ApplicationWindow):
             gtk_css = open(theme_file).read()
         except FileNotFoundError:
             print("Theme not found")
+            getattr(self, f"{theme_type}_button").emit("clicked")
             return
     
         color_pattern = r'--([a-z0-9-]+)\s*:\s*(#[a-fA-F0-9]+|[a-z0-9_-]+(?:\([^)]*\))?)\s*;'
@@ -267,12 +268,14 @@ class RewaitaWindow(Adw.ApplicationWindow):
 
         for flowbox in flowbox_type:
             for theme in flowbox:
-                theme.remove_css_class("active-scheme")
+                theme.get_first_child().delete_button.set_sensitive(True)
+                theme.get_first_child().remove_css_class("active-scheme")
 
         if(not button):
             return
 
         if(button.get_icon_name() != "reload-symbolic"):
+            button.delete_button.set_sensitive(False)
             button.add_css_class("active-scheme")
             reset_button = getattr(self, f"{theme_type}_button")
             reset_button.remove_css_class("suggested-action")

@@ -21,7 +21,7 @@ import gi, os, json, shutil, tempfile, urllib.request
 from threading import Thread
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
-from gi.repository import Adw, GLib, Gtk
+from gi.repository import Adw, GLib, Gtk, Gio
 
 from .theme_page import load_colors_from_css, create_color_thumbnail_button
 from .utils import add_new_theme_button
@@ -120,7 +120,6 @@ def load_themes():
     return files
 
 class ThemeInstallerPage(Gtk.Box):
-
     def __init__(self, parent, window):
         super().__init__(orientation=Gtk.Orientation.VERTICAL)
         self.example_text = parent.example_text
@@ -205,6 +204,12 @@ class ThemeInstallerPage(Gtk.Box):
         vadj.connect("changed", self.on_scroll, key)
         return overlay, tab
 
+    def refresh(self, button):
+        path = os.path.join(GLib.get_user_data_dir(), "themes", variant, name + ".css")
+        installed = os.path.exists(path)
+        install.set_icon_name("adw-entry-apply" if installed else "folder-download-symbolic")
+        install.set_css_classes(["circular", "success" if installed else "suggested-action"])
+
     def make_card(self, colors, name, variant, css_text):
         card = Gtk.Overlay()
         card.theme = name
@@ -212,22 +217,23 @@ class ThemeInstallerPage(Gtk.Box):
         thumb = create_color_thumbnail_button(colors, name, self.example_text)
         card.set_child(thumb)
 
-        if(f"{name}.css" in self.themes[variant]):
-            icon_name = "user-trash-symbolic"
-            css_classes = ["circular", "destructive-action"]
-        else:
-            icon_name = "folder-download-symbolic"
-            css_classes = ["circular", "suggested-action"]
-
         install = Gtk.Button(
-            icon_name=icon_name, margin_end=8, margin_bottom=8,
+            margin_end=8, margin_bottom=8,
             halign=Gtk.Align.END, valign=Gtk.Align.END
         )
-        install.set_css_classes(css_classes)
         card.add_overlay(install)
 
-        handler = lambda b: self.on_install_clicked(install, name, variant, css_text)
-        install.connect("clicked", handler)
+        def refresh(*_args):
+            path = os.path.join(GLib.get_user_data_dir(), "themes", variant, name + ".css")
+            installed = os.path.exists(path)
+            install.set_icon_name("adw-entry-apply" if installed else "folder-download-symbolic")
+            install.set_css_classes(["circular", "success" if installed else "suggested-action"])
+            install.set_can_target(not installed)
+
+        refresh()
+        card.connect("map", refresh)
+
+        install.connect("clicked", lambda b: self.on_install_clicked(install, name, variant, css_text))
         return card
 
     def load(self):
@@ -362,8 +368,9 @@ class ThemeInstallerPage(Gtk.Box):
             with open(file, "w") as f:
                 f.write(css_text)
             add_new_theme_button(file, flowbox, self.on_theme_button_clicked, variant)
-            button.set_icon_name("user-trash-symbolic")
-            button.set_css_classes(["circular", "destructive-action"])
+            button.set_icon_name("adw-entry-apply")
+            button.set_css_classes(["circular", "success"])
+            button.set_can_target(False)
         else:
             child = flowbox.get_first_child()
             while(child is not None):
@@ -375,3 +382,4 @@ class ThemeInstallerPage(Gtk.Box):
             os.remove(file)
             button.set_icon_name("folder-download-symbolic")
             button.set_css_classes(["circular", "suggested-action"])
+
