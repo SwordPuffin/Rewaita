@@ -1054,7 +1054,7 @@ richlistitem {{
 
 richlistitem[selected],
 richlistitem:hover {{
-  background-color: var(--card-bg-color) !important;
+  background-color: transparent !important;
 }}
 
 .downloadMainArea,
