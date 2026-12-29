@@ -8,10 +8,6 @@
   outline: 4px solid var(--accent-color);
 }
 
-.bold {
-  font-weight: 500;
-}
-
 .edit-button {
     outline: 4px dashed var(--yellow-1);
     outline-offset: -1px;
