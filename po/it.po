@@ -1,0 +1,500 @@
+# Italian translation for Rewaita
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: rewaita\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 00:00+0000\n"
+"PO-Revision-Date: 2027-01-02 15:47+0200\n"
+"Last-Translator: Albano Battistella;albanobattistella@gmail.com&gt;\n"
+"Language-Team: Italian &lt;LL@li.org&gt;\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/io.github.swordpuffin.rewaita.desktop.in:2
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:7
+msgid "Rewaita"
+msgstr "Rewaita"
+
+#: data/io.github.swordpuffin.rewaita.desktop.in:8
+msgid "gtk;adwaita;gnome;shell;theme"
+msgstr "gtk;adwaita;gnome;shell;tema"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:8
+msgid "Bring color to Adwaita"
+msgstr "Dai colore ad Adwaita"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:10
+msgid ""
+"Rewaita gives your Adwaita apps a fresh look by colorizing them with popular "
+"theme's palettes."
+msgstr ""
+"Rewaita dona un nuovo aspetto alle applicazioni Adwaita, colorandole con le "
+"palette dei temi più popolari."
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:11
+msgid "Features:"
+msgstr "Funzionalità:"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:13
+msgid "Modify application window controls"
+msgstr "Modifica i controlli delle finestre delle applicazioni"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:14
+msgid "Make/edit custom themes"
+msgstr "Crea e modifica temi personalizzati"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:15
+msgid "Palette swap/tint wallpapers"
+msgstr "Sostituisci le palette di colori o applica tinte agli sfondi"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:16
+msgid "Add effects like transparency, window borders, or sharp corners"
+msgstr "Aggiungi effetti come trasparenza, bordi delle finestre o angoli squadrati"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:18
+msgid ""
+"Changes only affect GTK3/4 applications; other UI toolkits are not affected"
+msgstr ""
+"Le modifiche interessano solo le applicazioni GTK3/4; gli altri toolkit "
+"grafici non vengono modificati"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:22
+msgid "Nathan Perlman"
+msgstr "Nathan Perlman"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:53
+msgid "Browsing through dark themes"
+msgstr "Esplorazione dei temi scuri"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:57
+msgid "Browsing through light themes"
+msgstr "Esplorazione dei temi chiari"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:61
+msgid "Making a custom theme"
+msgstr "Creazione di un tema personalizzato"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:65
+msgid "Changing the window control scheme"
+msgstr "Modifica dello stile dei controlli delle finestre"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:69
+msgid "Palette swapping dialog for wallpapers"
+msgstr "Finestra di dialogo per la sostituzione della palette degli sfondi"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:73
+msgid "Browsing extra customization options"
+msgstr "Esplorazione delle opzioni di personalizzazione aggiuntive"
+
+#: data/io.github.swordpuffin.rewaita.metainfo.xml.in:221
+msgid "See v1.1.0"
+msgstr "Vedere la versione 1.1.0"
+
+#: src/image_modifier.py:128
+msgid "Please select a theme first"
+msgstr "Selezionare prima un tema"
+
+#: src/image_to_css.py:309
+#: src/widgets/custom_theme_page.py:176
+msgid " Has Been Saved"
+msgstr " è stato salvato"
+
+#: src/main.py:165
+msgid "translator-credits"
+msgstr "Traduttori italiani"
+
+#: src/widgets/accent_box.py:42
+msgid "Accent Colors"
+msgstr "Colori di accento"
+
+#: src/widgets/custom_theme_page.py:74
+msgid "Main Colors"
+msgstr "Colori principali"
+
+#: src/widgets/custom_theme_page.py:75
+msgid "Success Colors"
+msgstr "Colori di successo"
+
+#: src/widgets/custom_theme_page.py:76
+msgid "Destructive Colors"
+msgstr "Colori delle azioni distruttive"
+
+#: src/widgets/custom_theme_page.py:77
+msgid "Warning Colors"
+msgstr "Colori di avviso"
+
+#: src/widgets/custom_theme_page.py:78
+msgid "Interface Colors"
+msgstr "Colori dell'interfaccia"
+
+#: src/widgets/custom_theme_page.py:79
+msgid "Named Colors"
+msgstr "Colori con nome"
+
+#: src/widgets/custom_theme_page.py:85
+#: src/widgets/wallpaper_dialog.py:46
+msgid "Name (required)"
+msgstr "Nome (obbligatorio)"
+
+#: src/widgets/custom_theme_page.py:90
+#: src/widgets/wallpaper_dialog.py:51
+msgid "Light"
+msgstr "Chiaro"
+
+#: src/widgets/custom_theme_page.py:91
+#: src/widgets/wallpaper_dialog.py:52
+msgid "Dark"
+msgstr "Scuro"
+
+#: src/widgets/custom_theme_page.py:99
+#: src/widgets/wallpaper_dialog.py:85
+msgid "Save Folder"
+msgstr "Cartella di salvataggio"
+
+#: src/widgets/custom_theme_page.py:106
+msgid "Save"
+msgstr "Salva"
+
+#: src/widgets/custom_theme_page.py:111
+msgid "/* Enter any extra CSS here */"
+msgstr "/* Inserire qui eventuali regole CSS aggiuntive */"
+
+#: src/widgets/extra_options_box.py:30
+msgid "Transparency"
+msgstr "Trasparenza"
+
+#: src/widgets/extra_options_box.py:31
+msgid "Adds a transparency effect to all window backdrops"
+msgstr "Aggiunge un effetto di trasparenza agli sfondi di tutte le finestre"
+
+#: src/widgets/extra_options_box.py:36
+msgid "Window Borders"
+msgstr "Bordi delle finestre"
+
+#: src/widgets/extra_options_box.py:37
+msgid "Draws an accented border around the window"
+msgstr "Disegna un bordo con il colore di accento attorno alla finestra"
+
+#: src/widgets/extra_options_box.py:42
+msgid "Sharp Corners"
+msgstr "Angoli squadrati"
+
+#: src/widgets/extra_options_box.py:43
+msgid "Gives all elements square borders"
+msgstr "Applica bordi squadrati a tutti gli elementi"
+
+#: src/widgets/extra_options_box.py:48
+msgid "Light/Dark Mode"
+msgstr "Modalità chiara/scura"
+
+#: src/widgets/extra_options_box.py:49
+msgid "Override system light/dark mode"
+msgstr "Ignora la modalità chiara/scura impostata dal sistema"
+
+#: src/widgets/extra_options_box.py:54
+msgid "Use Light Accent Foreground Color"
+msgstr "Usa un colore di accento chiaro per il primo piano"
+
+#: src/widgets/extra_options_box.py:55
+msgid "May work better for some themes or accents"
+msgstr "Potrebbe funzionare meglio con alcuni temi o colori di accento"
+
+#: src/widgets/extra_options_box.py:60
+msgid "Use Accent Color for Selected Tabs"
+msgstr "Usa il colore di accento per le schede selezionate"
+
+#: src/widgets/extra_options_box.py:61
+msgid "Only applies to GTK4 application and GNOME Shell"
+msgstr "Si applica solo alle applicazioni GTK4 e a GNOME Shell"
+
+#: src/widgets/extra_options_box.py:66
+msgid "Application Blur"
+msgstr "Sfocatura delle applicazioni"
+
+#: src/widgets/extra_options_box.py:67
+msgid "Only works on GTK-4.24.1 or newer applications"
+msgstr "Funziona solo con le applicazioni GTK 4.24.1 o successive"
+
+#: src/widgets/extra_options_box.py:72
+msgid "Force Light Text in Overview"
+msgstr "Forza il testo chiaro nella panoramica"
+
+#: src/widgets/extra_options_box.py:73
+msgid "Might be useful for Blur my Shell users"
+msgstr "Potrebbe essere utile per chi utilizza Blur my Shell"
+
+#: src/widgets/extra_options_box.py:78
+msgid "Top Panel Background"
+msgstr "Sfondo del pannello superiore"
+
+#: src/widgets/extra_options_box.py:79
+msgid "Choose a custom background color for the top panel"
+msgstr "Scegli un colore di sfondo personalizzato per il pannello superiore"
+
+#: src/widgets/extra_options_box.py:84
+msgid "Reduce Rounding on Pill Buttons"
+msgstr "Riduci l'arrotondamento dei pulsanti a pillola"
+
+#: src/widgets/extra_options_box.py:85
+msgid "Smoothens all pill button on the top panel"
+msgstr "Riduce l'arrotondamento di tutti i pulsanti a pillola del pannello superiore"
+
+#: src/widgets/extra_options_box.py:91
+#: src/widgets/extra_options_box.py:107
+msgid "Auto"
+msgstr "Automatico"
+
+#: src/widgets/extra_options_box.py:92
+msgid "Always Light"
+msgstr "Sempre chiaro"
+
+#: src/widgets/extra_options_box.py:93
+msgid "Always Dark"
+msgstr "Sempre scuro"
+
+#: src/widgets/extra_options_box.py:96
+msgid "In Neither"
+msgstr "In nessuna modalità"
+
+#: src/widgets/extra_options_box.py:97
+msgid "In Dark Mode"
+msgstr "In modalità scura"
+
+#: src/widgets/extra_options_box.py:98
+msgid "In Light Mode"
+msgstr "In modalità chiara"
+
+#: src/widgets/extra_options_box.py:99
+msgid "In Both"
+msgstr "In entrambe le modalità"
+
+#: src/widgets/extra_options_box.py:102
+msgid "No Blur"
+msgstr "Nessuna sfocatura"
+
+#: src/widgets/extra_options_box.py:103
+msgid "Full window"
+msgstr "Intera finestra"
+
+#: src/widgets/extra_options_box.py:104
+msgid "Dialogs/popovers"
+msgstr "Finestre di dialogo e popover"
+
+#: src/widgets/extra_options_box.py:108
+msgid "Custom Color"
+msgstr "Colore personalizzato"
+
+#: src/widgets/extra_options_box.py:125
+msgid "Extra Options"
+msgstr "Opzioni aggiuntive"
+
+#: src/widgets/extra_options_box.py:168
+msgid "Panel Background Color"
+msgstr "Colore di sfondo del pannello"
+
+#: src/widgets/extra_options_box.py:172
+msgid "Panel Color"
+msgstr "Colore del pannello"
+
+#: src/widgets/extra_options_box.py:172
+msgid "Lower the opacity for a transparent panel"
+msgstr "Riduci l'opacità per rendere il pannello trasparente"
+
+#: src/widgets/loading_dialog.py:31
+msgid "This may take a moment"
+msgstr "L'operazione potrebbe richiedere qualche istante"
+
+#: src/widgets/pref_page.py:34
+msgid "Preferences"
+msgstr "Preferenze"
+
+#: src/widgets/pref_page.py:40
+msgid "Generate GTK-3.0 Theme"
+msgstr "Genera un tema GTK 3.0"
+
+#: src/widgets/pref_page.py:40
+msgid "Highly recommended for all users"
+msgstr "Fortemente consigliato a tutti gli utenti"
+
+#: src/widgets/pref_page.py:41
+msgid "Generate GNOME Shell Theme"
+msgstr "Genera un tema per GNOME Shell"
+
+#: src/widgets/pref_page.py:41
+msgid "For GNOME users"
+msgstr "Per gli utenti GNOME"
+
+#: src/widgets/pref_page.py:42
+msgid "Generate Cinnamon Theme"
+msgstr "Genera un tema per Cinnamon"
+
+#: src/widgets/pref_page.py:42
+msgid "For Cinnamon users"
+msgstr "Per gli utenti Cinnamon"
+
+#: src/widgets/pref_page.py:43
+msgid "Generate Firefox CSS Theme"
+msgstr "Genera un tema CSS per Firefox"
+
+#: src/widgets/pref_page.py:43
+msgid "May conflict with existing theme"
+msgstr "Potrebbe entrare in conflitto con il tema esistente"
+
+#: src/widgets/pref_page.py:44
+msgid "Run in background"
+msgstr "Esegui in background"
+
+#: src/widgets/pref_page.py:44
+msgid "For users who swap between light/dark mode"
+msgstr "Per gli utenti che alternano la modalità chiara e quella scura"
+
+#: src/widgets/theme_installer_page.py:146
+msgid "Search"
+msgstr "Cerca"
+
+#: src/widgets/theme_installer_page.py:156
+msgid "Couldn't Load Themes"
+msgstr "Impossibile caricare i temi"
+
+#: src/widgets/theme_installer_page.py:158
+msgid "Try Again"
+msgstr "Riprova"
+
+#: src/widgets/theme_installer_page.py:186
+msgid "No Themes Found"
+msgstr "Nessun tema trovato"
+
+#: src/widgets/theme_installer_page.py:187
+msgid "Try Something Else"
+msgstr "Prova un'altra ricerca"
+
+#: src/widgets/theme_installer_page.py:262
+msgid "No themes could be loaded"
+msgstr "Non è stato possibile caricare alcun tema"
+
+#: src/widgets/theme_page.py:180
+msgid "Get New Themes"
+msgstr "Ottieni nuovi temi"
+
+#: src/widgets/theme_page.py:180
+msgid "Browse and install community themes"
+msgstr "Esplora e installa i temi della comunità"
+
+#: src/widgets/theme_page.py:182
+msgid "Generate Theme From Image"
+msgstr "Genera un tema da un'immagine"
+
+#: src/widgets/theme_page.py:182
+msgid "Create a theme from a picture's colors"
+msgstr "Crea un tema utilizzando i colori di un'immagine"
+
+#: src/widgets/theme_page.py:184
+msgid "Palette Swap Wallpaper"
+msgstr "Modifica la palette di uno sfondo"
+
+#: src/widgets/theme_page.py:184
+msgid "Recolor a wallpaper to match your theme"
+msgstr "Ricolora uno sfondo per abbinarlo al tema"
+
+#: src/widgets/theme_page.py:186
+msgid "Wiki"
+msgstr "Wiki"
+
+#: src/widgets/theme_page.py:186
+msgid "Guides and documentation"
+msgstr "Guide e documentazione"
+
+#: src/widgets/theme_page.py:215
+msgid "Reset to default"
+msgstr "Ripristina le impostazioni predefinite"
+
+#: src/widgets/theme_page.py:227
+msgid "Show More"
+msgstr "Mostra altro"
+
+#: src/widgets/wallpaper_dialog.py:55
+msgid "Type"
+msgstr "Tipo"
+
+#: src/widgets/wallpaper_dialog.py:61
+msgid "Open File…"
+msgstr "Apri file…"
+
+#: src/widgets/wallpaper_dialog.py:66
+msgid "Drop Image Here"
+msgstr "Trascina qui un'immagine"
+
+#: src/widgets/wallpaper_dialog.py:106
+msgid "Image files"
+msgstr "File immagine"
+
+#: src/widgets/window_control_box.py:27
+msgid "Default"
+msgstr "Predefinito"
+
+#: src/widgets/window_control_box.py:28
+msgid "Colored"
+msgstr "Colorato"
+
+#: src/widgets/window_control_box.py:29
+msgid "MacOS"
+msgstr "MacOS"
+
+#: src/widgets/window_control_box.py:30
+msgid "Breeze"
+msgstr "Breeze"
+
+#: src/widgets/window_control_box.py:31
+msgid "Hidden"
+msgstr "Nascosto"
+
+#: src/widgets/window_control_box.py:32
+msgid "Mint"
+msgstr "Mint"
+
+#: src/widgets/window_control_box.py:98
+msgid "Window Controls"
+msgstr "Controlli delle finestre"
+
+#: src/window.py:136
+msgid "Theming"
+msgstr "Temi"
+
+#: src/window.py:137
+msgid "Custom"
+msgstr "Personalizzato"
+
+#: src/window.py:138
+msgid "Fine Tune"
+msgstr "Regolazioni avanzate"
+
+#: src/window.py:259
+msgid "Active Theme Set To: "
+msgstr "Tema attivo impostato su: "
+
+#: src/window.py:262
+msgid "Light Theme Set To: "
+msgstr "Tema chiaro impostato su: "
+
+#: src/window.py:262
+msgid "Dark Theme Set To: "
+msgstr "Tema scuro impostato su: "
+
+#: src/window.ui:19
+msgid "Delete Themes"
+msgstr "Elimina temi"
+
+#: src/window.ui:27
+msgid "Main Menu"
+msgstr "Menu principale"
+
+#: src/window.ui:71
+msgid "_Keyboard Shortcuts"
+msgstr "_Scorciatoie da tastiera"
+
+#: src/window.ui:75
+msgid "_About Rewaita"
+msgstr "_Informazioni su Rewaita"
